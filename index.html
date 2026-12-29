@@ -475,13 +475,14 @@
       <div class="card">
         <h2>주요 일정</h2>
         <div class="sched-list" id="schedList"></div>
-        <p class="hint">공식 공지에서 확인한 일정을 넣어뒀어 (2026.12.29 확인). 내 일정은 아래에서 추가할 수 있어.</p>
+        <p class="hint">공식 공지에서 확인한 일정을 넣어뒀어 (2026.12.29 확인). 일정은 아래에서 추가할 수 있고, 각 일정 오른쪽 삭제 버튼으로 지울 수 있어.</p>
         <form id="schedForm" class="memo-form" autocomplete="off">
           <div class="form-2">
             <label class="field">일정 이름<input id="schedTitle" type="text" placeholder="예: 등록금 납부 마감" required maxlength="60" /></label>
             <label class="field">날짜<input id="schedDate" type="date" required /></label>
           </div>
-          <button type="submit" class="btn primary">일정 추가</button>
+          <label class="field">설명 (선택)<input id="schedDesc" type="text" placeholder="예: 준비물, 장소" maxlength="120" /></label>
+          <div class="row"><button type="submit" class="btn primary">일정 추가</button><button type="button" class="btn ghost" id="resetSched">원래 일정으로 되돌리기</button></div>
         </form>
       </div>
 
@@ -785,13 +786,14 @@ function load() {
         checked: (d && d.checked && typeof d.checked === 'object' && !Array.isArray(d.checked)) ? d.checked : {},
         notes: Array.isArray(d && d.notes) ? d.notes : [],
         sched: Array.isArray(d && d.sched) ? d.sched : [],
+        hiddenSched: Array.isArray(d && d.hiddenSched) ? d.hiddenSched : [],
         transit: Array.isArray(d && d.transit) ? d.transit : [],
         timetable: Array.isArray(d && d.timetable) ? d.timetable : [],
         credit: (d && d.credit && typeof d.credit === 'object') ? d.credit : { goal: 17, done: 0 }
       };
     }
   } catch (e) { /* 손상된 데이터는 빈 상태로 시작 */ }
-  return { checked: {}, notes: [], sched: [], transit: [], timetable: [], credit: { goal: 17, done: 0 } };
+  return { checked: {}, notes: [], sched: [], hiddenSched: [], transit: [], timetable: [], credit: { goal: 17, done: 0 } };
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -819,7 +821,6 @@ function wkOf(key) { return WK[new Date(key + 'T00:00:00Z').getUTCDay()]; }
 
 /* ---------- 필수·일정 데이터 ---------- */
 var OFFICIAL_SCHED = [
-  { id:'off-doc', type:'deadline', title:'수시 최종 충원 문서등록 마감', start:'2026-12-30T22:00:00+09:00', end:'2026-12-30T22:00:00+09:00', when:'2026. 12. 30.(수) 22:00까지', note:'수시 최초 문서등록 12. 21.~12. 23., 충원 문서등록 12. 24.~12. 29. 18:00, 최종 충원은 12. 30. 22:00까지. 문서등록·합격증 출력은 입학처 홈페이지에서만 가능해.', note2:'기간 내 문서등록하지 않으면 합격이 취소돼. 이미 등록했으면 체크해둬.', link:'http://ilove.sunmoon.ac.kr/main.do', linkLabel:'입학처 합격자 조회·문서등록' },
   { id:'off-natl', type:'deadline', title:'국가장학금 1차 신청 마감', start:'2027-01-07T18:00:00+09:00', end:'2027-01-07T18:00:00+09:00', when:'2027. 1. 7.(목) 18:00', note:'2027-1학기 국가장학금 1차 신청 마감. 서류 제출·가구원 동의까지 마쳐야 심사가 돼.', note2:'소속대학이 선문대학교로 돼 있는지 신청내역에서 확인해.', link:'https://www.kosaf.go.kr/ko/main.do', linkLabel:'한국장학재단' },
   { id:'off-course', type:'range', title:'2027-1학기 수강신청 (재학생 기준 · 신입생 공지 확인)', start:'2027-02-11T11:00:00+09:00', end:'2027-02-15T17:00:00+09:00', when:'2027. 2. 11.(목) 11:00 ~ 2. 15.(월) 17:00', note:'재학생 전산 수강신청 일정이야. 2차 장바구니 담기 2. 3. 10:00 ~ 2. 15. 17:00. 신입생 수강신청 일정은 별도 공지 확인 필요.', link:'https://sm.sunmoon.ac.kr/semiconductor/na/ntt/selectNttInfo.do?nttSn=1326691&mi=45385', linkLabel:'수강신청 일정 안내' },
   { id:'off-tuition', type:'range', title:'등록금(본등록) 납부', start:'2027-02-10T09:00:00+09:00', end:'2027-02-12T16:00:00+09:00', when:'2027. 2. 10.(수) ~ 2. 12.(금) 16:00까지', note:'등록금 고지서는 입학처 홈페이지에서 출력하고, 지정 가상계좌로 납부해. 수시 문서등록만으로는 끝이 아니고 본등록까지 마쳐야 해.', note2:'기간 내 미납 시 등록 포기로 간주돼.', link:'http://ilove.sunmoon.ac.kr/main.do', linkLabel:'입학처 등록 안내' },
@@ -828,8 +829,9 @@ var OFFICIAL_SCHED = [
   { id:'off-change', type:'range', title:'수강신청 정정기간', start:'2027-03-02T10:00:00+09:00', end:'2027-03-08T17:00:00+09:00', when:'2027. 3. 2.(화) 10:00 ~ 3. 8.(월) 17:00', note:'수강과목 최종 정정 기간이야. 수강포기는 3. 22. 10:00 ~ 3. 24. 17:00, 1과목까지 가능.' }
 ];
 function schedItems() {
-  var mine = state.sched.map(function(it){ return { id: it.id, mine:true, type:'deadline', title: it.title, start: it.date+'T23:59:59+09:00', end: it.date+'T23:59:59+09:00', when: it.date.replace(/-/g,'. ')+' ('+wkOf(it.date)+')' }; });
-  return OFFICIAL_SCHED.concat(mine).sort(function(a,b){ return Date.parse(a.start) - Date.parse(b.start); });
+  var mine = state.sched.map(function(it){ return { id: it.id, mine:true, type:'deadline', title: it.title, start: it.date+'T23:59:59+09:00', end: it.date+'T23:59:59+09:00', when: it.date.replace(/-/g,'. ')+' ('+wkOf(it.date)+')', note: it.desc || '' }; });
+  var hidden = state.hiddenSched || [];
+  return OFFICIAL_SCHED.filter(function(it){ return hidden.indexOf(it.id) < 0; }).concat(mine).sort(function(a,b){ return Date.parse(a.start) - Date.parse(b.start); });
 }
 
 var CHECKLIST = [
@@ -910,7 +912,7 @@ function renderSched() {
           (it.note2 ? '<span class="s-note">' + esc(it.note2) + '</span>' : '') +
           (it.link ? '<div class="row" style="margin-top:4px"><a class="btn small ghost" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">' + esc(it.linkLabel || '공지 보기') + ' ↗</a></div>' : '') +
           '</div>' : '') +
-      '</div>' + (it.mine ? '<button type="button" class="btn small ghost" data-del-sched="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 삭제">삭제</button>' : '') + '</div>';
+      '</div>' + '<button type="button" class="btn small ghost" data-del-sched="' + esc(it.id) + '" data-mine="' + (it.mine ? '1' : '') + '" aria-label="' + esc(it.title) + ' 삭제">삭제</button></div>';
   }).join('') : '<p class="hint">아직 넣은 일정이 없어. 아래에서 추가해줘.</p>');
   bindChecks('schedList');
   $('schedList').querySelectorAll('[data-detail]').forEach(function(b){ b.addEventListener('click', function(){
@@ -921,7 +923,7 @@ function renderSched() {
     if (panel) panel.hidden = !open;
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
   }); });
-  $('schedList').querySelectorAll('[data-del-sched]').forEach(function(b){ b.addEventListener('click', function(){ state.sched = state.sched.filter(function(x){ return x.id !== b.dataset.delSched; }); save(); renderSched(); renderNext(); }); });
+  $('schedList').querySelectorAll('[data-del-sched]').forEach(function(b){ b.addEventListener('click', function(){ if (b.dataset.mine) { state.sched = state.sched.filter(function(x){ return x.id !== b.dataset.delSched; }); } else { state.hiddenSched = (state.hiddenSched || []).concat(b.dataset.delSched); } save(); renderSched(); renderNext(); showToast('일정 삭제했어요'); }); });
 }
 function renderChecklist() {
   $('checkList').innerHTML = CHECKLIST.map(function (c) {
@@ -1115,7 +1117,7 @@ dlg.addEventListener('close', function () {
 });
 dlg.addEventListener('click', function (e) { if (e.target === dlg) closeSettings(); });
 $('exportBtn').addEventListener('click', function () {
-  var out = { app: 'sunmooncampus', version: 3, exportedAt: new Date().toISOString(), checked: state.checked, notes: state.notes, sched: state.sched, transit: state.transit, timetable: state.timetable, credit: state.credit };
+  var out = { app: 'sunmooncampus', version: 3, exportedAt: new Date().toISOString(), checked: state.checked, notes: state.notes, sched: state.sched, hiddenSched: state.hiddenSched || [], transit: state.transit, timetable: state.timetable, credit: state.credit };
   var blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -1130,7 +1132,7 @@ $('importFile').addEventListener('change', function (e) {
   f.text().then(function (txt) {
     var d = JSON.parse(txt);
     if (!d || !Array.isArray(d.notes) || !d.checked || typeof d.checked !== 'object' || Array.isArray(d.checked)) throw new Error('형식 오류');
-    state = { checked: d.checked, notes: d.notes, sched: Array.isArray(d.sched)?d.sched:[], transit: Array.isArray(d.transit)?d.transit:[], timetable: Array.isArray(d.timetable)?d.timetable:[], credit: (d.credit&&typeof d.credit==='object')?d.credit:{goal:17,done:0} };
+    state = { checked: d.checked, notes: d.notes, sched: Array.isArray(d.sched)?d.sched:[], hiddenSched: Array.isArray(d.hiddenSched)?d.hiddenSched:[], transit: Array.isArray(d.transit)?d.transit:[], timetable: Array.isArray(d.timetable)?d.timetable:[], credit: (d.credit&&typeof d.credit==='object')?d.credit:{goal:17,done:0} };
     save(); resetMemoForm();
     renderAll();
     $('settingsMsg').textContent = '데이터를 가져왔어.';
@@ -1141,7 +1143,7 @@ $('importFile').addEventListener('change', function (e) {
 });
 $('resetBtn').addEventListener('click', function () {
   if (!confirm('체크 상태와 꿀팁 메모를 전부 지울까? 되돌릴 수 없어.')) return;
-  state = { checked: {}, notes: [], sched: [], transit: [], timetable: [], credit: { goal: 17, done: 0 } };
+  state = { checked: {}, notes: [], sched: [], hiddenSched: [], transit: [], timetable: [], credit: { goal: 17, done: 0 } };
   save(); resetMemoForm();
   renderAll();
   $('settingsMsg').textContent = '전부 초기화했어.';
@@ -1195,7 +1197,8 @@ document.querySelectorAll('.copy-btn[data-copy]').forEach(function (b) {
 function emptyHint(t){ return '<p class="hint">'+t+'</p>'; }
 $('schedForm').addEventListener('submit', function(e){ e.preventDefault();
   var t=$('schedTitle').value.trim(), d=$('schedDate').value; if(!t||!d) return;
-  state.sched.push({id:uid(), title:t, date:d}); save(); e.target.reset(); renderSched(); renderNext(); showToast('일정 추가했어요'); });
+  state.sched.push({id:uid(), title:t, date:d, desc:$('schedDesc').value.trim()}); save(); e.target.reset(); renderSched(); renderNext(); showToast('일정 추가했어요'); });
+  $('resetSched').addEventListener('click', function(){ if (!confirm('원래 일정으로 되돌릴까요? 추가한 일정은 지워지고, 삭제한 공식 일정은 다시 보여요.')) return; state.sched = []; state.hiddenSched = []; save(); renderSched(); renderNext(); showToast('원래 일정으로 되돌렸어요'); });
 function renderTransit(){
   var list=state.transit.slice().sort(function(a,b){return a.time<b.time?-1:1;});
   $('transitList').innerHTML=list.length?list.map(function(it){
