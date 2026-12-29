@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#090c10" />
+<meta name="description" content="선문대학교 아산캠퍼스 신입생 허브 — 문서등록·국가장학금·기숙사·등록금·개강 일정, 천안아산역·온양온천역 셔틀 교통, 시간표·GPA·학점 체크, 공식 채널, 내 꿀팁 메모. 인터넷 없이도 열립니다." />
+<link rel="canonical" href="https://jaeyunhandsome.github.io/sunmoon/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SunmoonCampus" />
+<meta property="og:title" content="SunmoonCampus — 선문대학교 아산캠퍼스 신입생" />
+<meta property="og:description" content="문서등록·국가장학금·기숙사·등록금·개강 일정, 천안아산역·온양온천역 셔틀 교통, 시간표·GPA·학점 체크, 공식 채널, 내 꿀팁 메모." />
+<meta property="og:url" content="https://jaeyunhandsome.github.io/sunmoon/" />
+<meta property="og:image" content="https://jaeyunhandsome.github.io/sunmoon/icon-512.png" />
+<meta property="og:locale" content="ko_KR" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg?v=1" />
+<link rel="manifest" href="./manifest.webmanifest?v=1" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="SunmoonCampus" />
+<title>SunmoonCampus — 선문대학교 아산캠퍼스 신입생</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ground: #090c10;
+    --card: #11151d;
+    --fill: #171c26;
+    --panel: #1b2130;
+    --line: #232a36;
+    --text: #eef2f7;
+    --quiet: #9aa4b2;
+    --faint: #7a8593;
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, .13);
+    --purple-line: rgba(167, 139, 250, .45);
+    --on-purple: #120e1f;
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, .12);
+    --ok-line: rgba(52, 211, 153, .42);
+    --bad: #f87171;
+    --bad-soft: rgba(248, 113, 113, .12);
+    --bad-line: rgba(248, 113, 113, .42);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, .12);
+    --warn-line: rgba(251, 191, 36, .42);
+    --sans: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scrollbar-color: #2a3342 var(--ground); scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--ground); }
+  ::-webkit-scrollbar-thumb { background: #2a3342; border-radius: 999px; border: 2px solid var(--ground); }
+  ::-webkit-scrollbar-thumb:hover { background: #3a4457; }
+  .top::-webkit-scrollbar-track, .dlg-body::-webkit-scrollbar-track { background: var(--card); }
+  .top::-webkit-scrollbar-thumb, .dlg-body::-webkit-scrollbar-thumb { border-color: var(--card); }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+  .mono { font-family: var(--mono); }
+  .wrap {
+    width: 100%; max-width: none; margin: 0 auto;
+    padding: 0 16px calc(52px + env(safe-area-inset-bottom));
+    min-width: 0; overflow-x: clip;
+  }
+  /* ---------- 상단 헤더 (모바일) ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 30;
+    margin: 0 -16px 12px;
+    padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+    background: rgba(9, 12, 16, .95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand-sub { margin: 1px 0 0; font-size: 12px; color: var(--quiet); white-space: nowrap; }
+  .brand-tools { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .head-meta { font-size: 12px; color: var(--quiet); white-space: nowrap; }
+  @media (max-width: 480px) { .head-meta { display: none; } }
+  .settings-gear {
+    appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; flex: 0 0 auto;
+    border: 0; border-radius: 50%; background: transparent; color: var(--quiet);
+    cursor: pointer; transition: background .15s, color .15s;
+  }
+  .settings-gear svg { display: block; }
+  .settings-gear:hover { color: var(--text); background: var(--purple-soft); }
+  .settings-gear:active { color: var(--purple); background: var(--purple-soft); }
+  .settings-gear.on { color: var(--purple); background: transparent; }
+  .tabbar {
+    width: 100%;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px;
+    margin-top: 8px; padding: 3px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  }
+  .tab {
+    appearance: none; border: 0; border-radius: 12px; background: transparent;
+    color: var(--quiet); font-size: 12.5px; font-weight: 700;
+    min-height: 44px; min-width: 0; padding: 0 2px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    white-space: nowrap; cursor: pointer;
+    transition: background 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-selected="true"] { background: var(--purple-soft); color: var(--purple); }
+  .t-ico { font-size: 13px; line-height: 1; }
+  .t-long { display: none; }
+  @media (min-width: 520px) {
+    .t-short { display: none; }
+    .t-long { display: inline; }
+    .tab { font-size: 13px; gap: 4px; }
+  }
+  /* ---------- 본문 ---------- */
+  main { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 860px; margin: 0 auto; width: 100%; }
+  section[role="tabpanel"] { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 16px; min-width: 0;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .card h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  .eyebrow { margin: 0; font-size: 12px; font-weight: 700; color: var(--purple); letter-spacing: 0.01em; }
+  .hint { margin: 0; font-size: 13px; color: var(--quiet); line-height: 1.55; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-width: 0; }
+  .row > .grow, .grow { flex: 1 1 auto; min-width: 0; }
+  .btn {
+    appearance: none; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--panel); color: var(--text);
+    font-size: 14.5px; font-weight: 600; min-height: 44px; padding: 0 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none; text-align: center; line-height: 1.25; cursor: pointer;
+    transition: transform 120ms ease-out, background 150ms ease-out, border-color 150ms ease-out;
+    max-width: 100%;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--purple); color: var(--on-purple); border-color: var(--purple); font-weight: 700; }
+  .btn.ghost { background: transparent; color: var(--quiet); }
+  .btn.danger { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-line); }
+  .btn.small { min-height: 38px; padding: 0 11px; font-size: 13.5px; border-radius: 11px; }
+  label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--quiet); min-width: 0; }
+  input, select, textarea {
+    width: 100%; min-height: 46px; padding: 10px 14px;
+    background: var(--fill); border: 1px solid var(--line); border-radius: 14px;
+    color: var(--text); font-size: 15px; line-height: 1.45;
+    transition: border-color 150ms ease-out;
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--faint); }
+  input:focus, select:focus, textarea:focus { border-color: var(--purple-line); outline: none; }
+  .empty {
+    padding: 22px 16px; text-align: center; color: var(--quiet); font-size: 14px;
+    background: var(--fill); border: 1px dashed var(--line); border-radius: 14px;
+  }
+  .empty b { display: block; margin-bottom: 5px; color: var(--text); font-size: 14.5px; }
+  .empty p { margin: 0; line-height: 1.55; }
+  .badge {
+    display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px;
+    border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
+    background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-line);
+  }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
+  .badge.bad { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-line); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); }
+  .badge.off { background: var(--fill); color: var(--faint); border-color: var(--line); }
+  .tag {
+    display: inline-flex; align-items: center; min-height: 22px; padding: 1px 8px;
+    border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: var(--panel); border: 1px solid var(--line); color: var(--quiet); white-space: nowrap;
+  }
+  .tag.p { background: var(--purple-soft); border-color: var(--purple-line); color: var(--purple); }
+  .phone-row {
+    display: flex; align-items: center; gap: 8px; min-width: 0;
+    background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 9px 10px 9px 12px;
+  }
+  .phone-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .phone-main b { font-size: 14px; font-weight: 700; }
+  .phone-main .sub { font-size: 12px; color: var(--quiet); overflow-wrap: anywhere; }
+  .phone-num { flex: 0 0 auto; font-size: 13.5px; font-weight: 700; color: var(--purple); white-space: nowrap; }
+  .copy-btn {
+    appearance: none; -webkit-appearance: none; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 36px; padding: 0 11px; border-radius: 10px;
+    background: var(--purple-soft); border: 1px solid var(--purple-line); color: var(--purple);
+    font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  .copy-btn:active { transform: scale(.96); }
+  .copy-btn.done { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok); }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 60;
+    transform: translateX(-50%) translateY(8px);
+    max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--purple-line); color: var(--text);
+    font-size: 13.5px; font-weight: 700; text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+    opacity: 0; pointer-events: none;
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* ---------- 필수·일정 ---------- */
+  .next-box { background: var(--fill); border: 1px solid var(--line); border-radius: 16px; padding: 14px; text-align: center; }
+  .next-box .label { font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+  .next-box .count { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--purple); font-family: var(--mono); }
+  .next-box .at { font-size: 13.5px; color: var(--quiet); margin-top: 2px; }
+  .sched-list { display: flex; flex-direction: column; gap: 8px; }
+  .sched-item {
+    display: flex; gap: 8px; align-items: flex-start;
+    background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px 10px 6px;
+    min-width: 0;
+  }
+  .sched-item.done { opacity: .62; }
+  .sched-item.done .s-title { text-decoration: line-through; }
+  .cbx {
+    appearance: none; -webkit-appearance: none; flex: 0 0 auto;
+    width: 40px; height: 40px; padding: 0; border: 0; border-radius: 12px;
+    background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    color: transparent; transition: background .15s;
+  }
+  .cbx .box {
+    width: 26px; height: 26px; border-radius: 9px; border: 1.5px solid var(--line);
+    background: var(--card); display: inline-flex; align-items: center; justify-content: center;
+    color: transparent; transition: background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  .cbx:hover .box { border-color: var(--purple-line); }
+  .cbx[aria-checked="true"] .box { background: var(--purple); border-color: var(--purple); color: var(--on-purple); }
+  .s-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 1px; }
+  .s-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .s-title { font-size: 14.5px; font-weight: 700; }
+  .s-when { font-family: var(--mono); font-size: 12.5px; color: var(--quiet); }
+  .s-note { font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .s-top { flex-wrap: nowrap; align-items: flex-start; }
+  .s-head { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 2px; }
+  .detail-btn {
+    appearance: none; -webkit-appearance: none; flex: 0 0 auto; margin-left: auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; margin-top: -6px; margin-right: -6px; padding: 0 4px 0 8px; gap: 2px;
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+    background: transparent; border: 0; border-radius: 12px;
+    color: var(--quiet); cursor: pointer;
+  }
+  .detail-btn:hover { color: var(--purple); }
+  .detail-btn svg { transition: transform 150ms ease-out; }
+  .detail-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .s-detail { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+  .s-detail[hidden] { display: none; }
+  .callout {
+    background: var(--purple-soft); border: 1px solid var(--purple-line); border-radius: 14px;
+    padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; line-height: 1.55;
+  }
+  .callout b { color: var(--purple); }
+  /* ---------- 교통·캠퍼스 ---------- */
+  .rt-list { display: flex; flex-direction: column; gap: 8px; }
+  .rt { background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .rt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+  .rt-time { font-family: var(--mono); color: var(--text); font-size: 13px; font-weight: 700; }
+  .rt-route { font-size: 13.5px; color: var(--text); line-height: 1.55; overflow-wrap: anywhere; }
+  .rt-sub { font-size: 12px; color: var(--quiet); line-height: 1.5; }
+  .steps { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; list-style: none; }
+  .step { display: flex; gap: 10px; align-items: flex-start; }
+  .step-n {
+    flex: 0 0 auto; width: 24px; height: 24px; margin-top: 1px; border-radius: 8px;
+    background: var(--purple-soft); border: 1px solid var(--purple-line); color: var(--purple);
+    font-family: var(--mono); font-weight: 800; font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .step-t { font-size: 13.5px; line-height: 1.55; min-width: 0; }
+  .fchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fchip {
+    appearance: none; -webkit-appearance: none;
+    min-height: 36px; padding: 0 12px; border-radius: 999px;
+    background: var(--fill); border: 1px solid var(--line); color: var(--quiet);
+    font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+  }
+  .fchip[aria-pressed="true"] { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-line); }
+  .b-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
+  @media (min-width: 560px) { .b-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 820px) { .b-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .b-item { display: flex; align-items: center; gap: 8px; background: var(--fill); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+  .b-item.hl { border-color: var(--purple-line); background: var(--purple-soft); }
+  .b-code {
+    flex: 0 0 auto; min-width: 42px; text-align: center; font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+    color: var(--purple); background: var(--fill); border: 1px solid var(--purple-line); border-radius: 8px; padding: 2px 5px;
+  }
+  .b-name { font-size: 13.5px; min-width: 0; overflow-wrap: anywhere; }
+  .b-sub { display: block; font-size: 11.5px; color: var(--quiet); }
+  /* ---------- 캠퍼스맵 ---------- */
+  .map-open {
+    appearance: none; -webkit-appearance: none; display: block; width: 100%; max-width: 100%; padding: 0;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--fill);
+    overflow: hidden; position: relative; line-height: 0; cursor: zoom-in;
+    transition: border-color 150ms ease-out;
+  }
+  .map-open:hover { border-color: var(--purple-line); }
+  .map-open img { display: block; width: 100%; max-width: 100%; height: auto; }
+  .map-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .map-cta .btn { flex: 0 0 auto; }
+  .map-cta .hint { flex: 1 1 140px; min-width: 0; }
+  .map-legend { margin: 0; font-size: 12.5px; color: var(--quiet); line-height: 1.6; }
+  .map-legend .k { font-family: var(--mono); font-weight: 700; color: var(--purple); }
+  .map-dialog {
+    width: min(1180px, calc(100vw - 12px)); max-width: none;
+    height: min(940px, calc(100dvh - 16px)); max-height: calc(100dvh - 16px);
+    margin: auto; padding: 0; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  }
+  .map-dialog[open] { display: flex; flex-direction: column; }
+  .map-dlg-head {
+    flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px 8px;
+    padding: 9px 10px; border-bottom: 1px solid var(--line); min-width: 0;
+  }
+  .map-dlg-head h2 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; min-width: 0; }
+  .map-zoom-tools { display: inline-flex; align-items: center; gap: 5px; }
+  @media (max-width: 560px) {
+    .map-dlg-head h2 { grid-column: 1; grid-row: 1; }
+    #mapDialogClose { grid-column: 2; grid-row: 1; }
+    .map-zoom-tools { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+  }
+  .map-zoom-tools .btn { min-width: 36px; min-height: 36px; padding: 0 9px; }
+  .map-zoom-tools .btn:disabled { opacity: .4; cursor: default; }
+  .map-zoom-label { min-width: 42px; text-align: center; font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .map-view {
+    flex: 1 1 auto; min-height: 0; overflow: auto; position: relative;
+    background: var(--ground); cursor: grab; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+  .map-view.dragging { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+  .map-view img { display: block; height: auto; max-width: none; }
+  .map-dlg-foot {
+    flex: 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding: 9px 10px; border-top: 1px solid var(--line);
+  }
+  .map-dlg-foot .btn { min-height: 40px; }
+  /* ---------- 전공·장학 ---------- */
+  .majors { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 600px) { .majors { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .major { background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; min-width: 0; }
+  .major b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+  .major > span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .major > span .tag { display: inline-flex; margin: 4px 0 0; font-size: 11.5px; color: var(--purple); }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 350px) { .stats { grid-template-columns: 1fr; } }
+  .stat { background: var(--fill); border: 1px solid var(--line); border-radius: 16px; padding: 12px; text-align: center; min-width: 0; }
+  .stat .v { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--purple); }
+  .stat .k { margin-top: 3px; font-size: 12px; color: var(--quiet); font-weight: 600; line-height: 1.45; }
+  .stat .s { margin-top: 3px; font-size: 11.5px; color: var(--faint); line-height: 1.45; }
+  /* ---------- 공식 채널 ---------- */
+  .link-list { display: flex; flex-direction: column; gap: 7px; }
+  .link-item {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+    background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
+    text-decoration: none; color: var(--text);
+    transition: border-color 150ms ease-out, background 150ms ease-out;
+  }
+  .link-item:hover { border-color: var(--purple-line); background: var(--panel); }
+  .link-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .link-main b { font-size: 14px; font-weight: 700; }
+  .link-main .sub { font-size: 12px; color: var(--quiet); overflow-wrap: anywhere; }
+  .link-go { flex: 0 0 auto; color: var(--faint); font-size: 15px; }
+  .link-num { flex: 0 0 auto; font-size: 13.5px; font-weight: 700; color: var(--purple); white-space: nowrap; }
+  /* ---------- 내 꿀팁 메모 ---------- */
+  .memo-form { display: flex; flex-direction: column; gap: 10px; }
+  .form-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 560px) { .form-2 { grid-template-columns: 150px minmax(0, 1fr); } }
+  .memo-list { display: flex; flex-direction: column; gap: 8px; }
+  .memo-item {
+    background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px;
+    display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  }
+  .memo-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .memo-date { font-size: 12px; color: var(--faint); margin-left: auto; }
+  .memo-item h3 { margin: 0; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
+  .memo-body { margin: 0; font-size: 13.5px; color: var(--quiet); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+  .memo-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .memo-actions .btn { overflow-wrap: anywhere; text-align: left; }
+  .foot { margin: 4px 2px 0; font-size: 12px; color: var(--faint); text-align: center; line-height: 1.55; }
+  /* ---------- 설정 대화상자 ---------- */
+  dialog {
+    border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--text);
+    padding: 0; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 48px);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, .6); }
+  .dlg-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+  .dlg-body h2 { margin: 0; font-size: 16px; font-weight: 800; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  /* ---------- PC (≥900px): 왼쪽 사이드바 내비게이션 ---------- */
+  @media (min-width: 900px) {
+    .wrap {
+      display: grid; grid-template-columns: 210px minmax(0, 1fr);
+      align-items: start; padding: 0; min-height: 100vh;
+    }
+    .top {
+      position: sticky; top: 0; align-self: start;
+      display: flex; flex-direction: column;
+      width: 210px; height: 100vh;
+      margin: 0; padding: 22px 12px 16px;
+      overflow-y: auto;
+      background: var(--card);
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+      border-bottom: 0; border-right: 1px solid var(--line);
+    }
+    .brand { padding: 0 8px; align-items: flex-start; }
+    .brand-sub { white-space: normal; }
+    .head-meta { display: none; }
+    .tabbar {
+      display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+      width: 100%; margin-top: 18px; padding: 0;
+      background: transparent; border: 0; border-radius: 0;
+    }
+    .tab { justify-content: flex-start; text-align: left; padding: 0 12px; border-radius: 12px; font-size: 14px; gap: 6px; }
+    main { padding: 22px 26px 52px; }
+  }
+  .bar { height: 10px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--purple); border-radius: 999px; transition: width .25s; }
+  .gpa-row { display: grid; grid-template-columns: 1fr 92px 104px auto; gap: 8px; align-items: end; }
+  @media (max-width: 560px) { .gpa-row { grid-template-columns: 1fr 76px 92px auto; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <header class="top" id="top">
+    <div class="brand">
+      <div>
+        <h1>SunmoonCampus</h1>
+        <p class="brand-sub">선문대학교 아산캠퍼스 신입생</p>
+      </div>
+      <div class="brand-tools">
+        <span id="headMeta" class="head-meta mono"></span>
+        <button type="button" id="settingsBtn" class="settings-gear" aria-haspopup="dialog" aria-controls="settingsDialog" aria-expanded="false" aria-label="설정 열기" title="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      </div>
+    </div>
+    <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴">
+      <button type="button" class="tab" role="tab" id="tab-sched" data-tab="sched" aria-selected="true" aria-controls="panel-sched"><span class="t-ico" aria-hidden="true">📌</span><span class="t-short">일정</span><span class="t-long">필수·일정</span></button>
+      <button type="button" class="tab" role="tab" id="tab-campus" data-tab="campus" aria-selected="false" aria-controls="panel-campus" tabindex="-1"><span class="t-ico" aria-hidden="true">🚌</span><span class="t-short">교통</span><span class="t-long">교통·캠퍼스</span></button>
+      <button type="button" class="tab" role="tab" id="tab-major" data-tab="major" aria-selected="false" aria-controls="panel-major" tabindex="-1"><span class="t-ico" aria-hidden="true">🎓</span><span class="t-short">전공</span><span class="t-long">전공·학점</span></button>
+      <button type="button" class="tab" role="tab" id="tab-links" data-tab="links" aria-selected="false" aria-controls="panel-links" tabindex="-1"><span class="t-ico" aria-hidden="true">🔗</span><span class="t-short">채널</span><span class="t-long">공식 채널</span></button>
+      <button type="button" class="tab" role="tab" id="tab-memo" data-tab="memo" aria-selected="false" aria-controls="panel-memo" tabindex="-1"><span class="t-ico" aria-hidden="true">📝</span><span class="t-short">꿀팁</span><span class="t-long">꿀팁 메모</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== 📌 필수·일정 ===== -->
+    <section id="panel-sched" role="tabpanel" aria-labelledby="tab-sched">
+      <div class="card">
+        <p class="eyebrow">2027학년도 1학기 · 선문대학교 아산캠퍼스</p>
+        <h2>필수 일정 한눈에</h2>
+        <div class="next-box" id="nextBox">
+          <div class="label">가장 가까운 일정</div>
+          <div class="count" id="nextCount">–</div>
+          <div class="at" id="nextAt">불러오는 중…</div>
+        </div>
+        <p class="hint">체크한 항목은 이 기기 브라우저에 저장돼. 날짜는 한국 시간 기준이야.</p>
+      </div>
+
+      <div class="card">
+        <h2>주요 일정</h2>
+        <div class="sched-list" id="schedList"></div>
+        <p class="hint">공식 공지에서 확인한 일정을 넣어뒀어 (2026.12.29 확인). 내 일정은 아래에서 추가할 수 있어.</p>
+        <form id="schedForm" class="memo-form" autocomplete="off">
+          <div class="form-2">
+            <label class="field">일정 이름<input id="schedTitle" type="text" placeholder="예: 등록금 납부 마감" required maxlength="60" /></label>
+            <label class="field">날짜<input id="schedDate" type="date" required /></label>
+          </div>
+          <button type="submit" class="btn primary">일정 추가</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>미리 해둘 체크리스트</h2>
+        <div class="sched-list" id="checkList"></div>
+      </div>
+    </section>
+
+    <!-- ===== 🚌 교통·캠퍼스 ===== -->
+    <section id="panel-campus" role="tabpanel" aria-labelledby="tab-campus" hidden>
+      <div class="card">
+        <h2>아산캠퍼스 위치 · 길찾기</h2>
+        <div class="callout">
+          <b>충남 아산시 탕정면 선문로 221번길 70 · 우편번호 31460</b>
+          <span>천안아산역(KTX·SRT·1호선 아산역)에서 셔틀로 약 8분. 서울역에서 천안아산역까지 KTX 약 36분이야.</span>
+        </div>
+        <div class="row">
+          <a class="btn small" href="https://map.naver.com/p/search/%EC%84%A0%EB%AC%B8%EB%8C%80%ED%95%99%EA%B5%90" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기 ↗</a>
+          <a class="btn small" href="https://map.kakao.com/?q=%EC%84%A0%EB%AC%B8%EB%8C%80%ED%95%99%EA%B5%90" target="_blank" rel="noopener noreferrer">카카오맵에서 보기 ↗</a>
+        </div>
+        <p class="hint">지도 앱에서 ‘선문대학교’로 검색돼. 출처: <a href="https://global.sunmoon.ac.kr/data/file/student01/guide_kor_admission_2027.pdf" target="_blank" rel="noopener">선문대 2027 모집요강(교통 안내) ↗</a></p>
+      </div>
+
+      <div class="card">
+        <h2>셔틀버스 · 천안아산역 / 온양온천역</h2>
+        <div class="sched-list">
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">천안아산역(아산역) ↔ 아산캠퍼스</span><span class="badge ok">무료</span></div><span class="s-note">셔틀버스 무료 이용 가능, 캠퍼스까지 약 8분. 학기 중 등·하교 시간대에는 5~10분 간격 집중 배차, 그 외 평균 15분 간격(휴일 30분~1시간). 승차장: 아산(KTX·선문대)역 1층 셔틀승차장.</span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">천안역 · 천안터미널 · 온양온천역 · 아산터미널 방향</span><span class="badge">1,000원</span></div><span class="s-note">이용료 1,000원. 온양온천역 승차장은 김병모내과·청솔약국 앞, 천안터미널은 포스코빌딩 옆 홍성조신경외과의원 앞이야. 노선·운행 여부는 학교 사정에 따라 바뀔 수 있어.</span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">서울경부 ↔ 선문대 직통 고속버스</span></div><span class="s-note">동양고속버스, 본관 앞 하차 · 공학관 옆 셔틀정류장 승차. 서울 출발 06:40·07:25·09:20·12:20·16:30·19:50, 선문대 출발 06:38·09:28·12:58·15:38·17:38·19:48 (공식 안내 기준, 변동 가능). 학생 요금 서울경부 기준 7,200원, 학생증 제시.</span></div></div>
+        </div>
+        <div class="link-list">
+          <a class="link-item" href="https://lily.sunmoon.ac.kr/Page2/About/SchoolBus.aspx" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>선문대 통학버스 공식 안내</b><span class="sub">노선·시간표·요금 · lily.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="phone-row"><div class="phone-main"><b>셔틀버스 문의</b><span class="sub">학생지원팀</span></div><span class="phone-num mono">041-530-2152</span><button type="button" class="copy-btn" data-copy="041-530-2152" aria-label="셔틀버스 문의 041-530-2152 복사">복사</button></div>
+      </div>
+
+      <div class="card">
+        <h2>시내버스</h2>
+        <div class="sched-list">
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">순환 5번 · 아산역(KTX) ↔ 선문대</span></div><span class="s-note">아산역↔학생회관↔공대삼거리↔탕정면↔배방역↔호서대. 약 35분 간격, 선문대까지 약 20분. 승하차장 3곳(선문대 입구·학생회관·공대 앞) 중 목적지 건물 가까운 곳에서 내려.</span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">970 · 971번 · 천안터미널 ↔ 온양온천역</span></div><span class="s-note">천안종합터미널에서 선문대까지 약 45분. 온양온천역·아산시외버스터미널을 지나.</span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">700 · 777 · 1200번</span></div><span class="s-note">700번 탕정역↔선문대 입구↔온양온천역, 777번 음봉 포스코↔선문대 입구↔아산역, 1200번 둔포↔선문대↔아산역. 실시간 위치는 아산버스정보시스템에서 확인해.</span></div></div>
+        </div>
+        <div class="link-list">
+          <a class="link-item" href="https://lily.sunmoon.ac.kr/Page2/About/CityBus2.aspx" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>선문대 시내버스 공식 안내</b><span class="sub">노선·시간표 · lily.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+        </div>
+        <h2 style="margin-top:18px">내 출발 시간 (직접 입력)</h2>
+        <p class="hint">자주 타는 시간을 넣어두면 다음 출발까지 남은 시간을 계산해줘.</p>
+        <div class="next-box"><div class="label">다음 출발</div><div class="count" id="nextBus">–</div><div class="at" id="nextBusAt">등록된 시간이 없어</div></div>
+        <div class="sched-list" id="transitList"></div>
+        <form id="transitForm" class="memo-form" autocomplete="off">
+          <div class="form-2">
+            <label class="field">노선 이름<input id="transitName" type="text" placeholder="예: 천안아산역 셔틀" required maxlength="40" /></label>
+            <label class="field">출발 시간<input id="transitTime" type="time" required /></label>
+          </div>
+          <button type="submit" class="btn primary">시간 추가</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>기숙사 · 성화학숙</h2>
+        <div class="sched-list">
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">신입생 1학년 1학기 우선선발</span><span class="badge ok">전원 선발</span></div><span class="s-note">입학 학년도 1학기 신청한 신입생·편입생은 결격사유가 없으면 전원 선발. 총 수용인원 2,596명. 이후 학기는 성적 30% + 거리 70%로 선발해.</span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">기숙사비 (2025학년도 1학기 기준)</span></div><span class="s-note">2인실 959,000원 · 일반 3인실 851,000원 · 넓은 3인실 977,000원 · 4인실 675,000원 (식비 별도, 변동 가능). 2027학년도 금액과 신청 일정은 성화학숙 공지에서 확인 필요.</span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">생활 규칙</span></div><span class="s-note">현관문 05:00 열림 · 24:00 닫힘, 얼굴인식 출입. 조식 07:30~09:30 · 석식 17:00~19:00 (주말 식당 운영 없음). 방학 중에는 운영하지 않아.</span></div></div>
+        </div>
+        <div class="link-list">
+          <a class="link-item" href="https://smrc.sunmoon.ac.kr/dorm/index.asp" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>성화학숙 신입생 안내</b><span class="sub">건물·기숙사비·선발기준 · smrc.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="phone-row"><div class="phone-main"><b>성화학숙</b><span class="sub">카카오톡 채널 ‘성화학숙’</span></div><span class="phone-num mono">041-530-8505</span><button type="button" class="copy-btn" data-copy="041-530-8505" aria-label="성화학숙 041-530-8505 복사">복사</button></div>
+      </div>
+
+      <div class="card">
+        <h2>K-패스 환급</h2>
+        <div class="callout"><b>월 15회 이상 대중교통 이용 시 환급, 청년(만 19~34세) 30%.</b><span>시내버스·전철 이용이 많으면 등록해둬. 정률제와 정액제(모두의카드) 중 유리한 쪽이 자동 적용돼.</span></div>
+        <div class="link-list">
+          <a class="link-item" href="https://korea-pass.kr/info/intro.do" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>K-패스(모두의카드) 공식 누리집</b><span class="sub">korea-pass.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 🎓 전공·학점 ===== -->
+    <section id="panel-major" role="tabpanel" aria-labelledby="tab-major" hidden>
+      <div class="card">
+        <h2>학부·학과 안내 (2027학년도 모집 기준)</h2>
+        <p class="hint">계열 모집과 개별 모집이 섞여 있어. 본인 모집단위가 어느 계열인지 모집요강에서 확인해.</p>
+        <div class="majors">
+          <div class="major"><b>인문계열</b><span>디지털콘텐츠 · 사학 · 경찰행정법 · 상담심리 · 사회복지 · 미디어커뮤니케이션</span></div>
+          <div class="major"><b>경상계열</b><span>경영 · 글로벌경제 · IT경영 · 관광호텔경영 · 항공서비스</span></div>
+          <div class="major"><b>글로벌언어문화/자유전공</b><span>외국어학부(영어·일본어·스페인어중남미) · 아시아문화 · 자유전공학부 · 글로벌자유전공학부</span></div>
+          <div class="major"><b>보건계열</b><span>간호 · 물리치료 · 치위생 · 응급구조</span></div>
+          <div class="major"><b>생명과학계열</b><span>수산생명과학 · 식품공학·영양학부 · 제약생명공학</span></div>
+          <div class="major"><b>건축산업안전계열</b><span>건축학부 · 산업경영공학 · 소방방재안전</span></div>
+          <div class="major"><b>전자·반도체계열</b><span>전자공학 · 반도체소재공학 · 디스플레이반도체공학</span></div>
+          <div class="major"><b>기계·모빌리티계열</b><span>기계공학 · 미래자동차공학부 · 지능로봇공학</span></div>
+          <div class="major"><b>컴퓨터·소프트웨어계열</b><span>컴퓨터공학부 · AI소프트웨어 · AI모빌리티융합공학</span></div>
+          <div class="major"><b>예체능계열</b><span>태권도 · 무도경호 · 스포츠과학 · 피트니스재활 · 영화영상 · 디자인학부</span></div>
+          <div class="major"><b>신학계열</b><span>신학과</span></div>
+        </div>
+        <div class="link-list">
+          <a class="link-item" href="http://ilove.sunmoon.ac.kr/main.do" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>선문대 입학처</b><span class="sub">모집요강·합격자 조회·문서등록 · ilove.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>수강신청 · 학점</h2>
+        <div class="sched-list">
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">신청 가능 학점</span></div><span class="s-note">2025학번 이후 1~6학기 15~18학점 (직전학기 평점 4.0 이상 등 조건 충족 시 초과 신청 가능). 정확한 기준은 수강신청 시행세칙 확인.</span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">2027-1학기 수강신청 (재학생 기준)</span></div><span class="s-note">2차 장바구니 2027. 2. 3. 10:00 ~ 2. 15. 17:00 · 전산 수강신청 2. 11. 11:00 ~ 2. 15. 17:00 · 수강정정 3. 2. 10:00 ~ 3. 8. 17:00. 신입생 일정은 별도 공지 확인 필요 (2026학년도 신입생은 OT 기간에 지도·장바구니·신청 진행).</span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">전자출결 앱</span></div><span class="s-note">실시간 전자출결시스템 운영. 플레이스토어에서 ‘선문대학교 전자출결’ 검색해 설치.</span></div></div>
+        </div>
+        <div class="link-list">
+          <a class="link-item" href="https://sm.sunmoon.ac.kr/semiconductor/na/ntt/selectNttInfo.do?nttSn=1326691&mi=45385" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>2027-1학기 장바구니 및 수강신청 일정 안내</b><span class="sub">선문대 학과공지 · sm.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="phone-row"><div class="phone-main"><b>학사팀</b><span class="sub">학사일정·수강신청 문의</span></div><span class="phone-num mono">041-530-2141</span><button type="button" class="copy-btn" data-copy="041-530-2141" aria-label="학사팀 041-530-2141 복사">복사</button></div>
+      </div>
+      <div class="card">
+        <h2>내 시간표</h2>
+        <div class="sched-list" id="ttList"></div>
+        <form id="ttForm" class="memo-form" autocomplete="off">
+          <div class="form-2">
+            <label class="field">요일<select id="ttDay"><option>월</option><option>화</option><option>수</option><option>목</option><option>금</option><option>토</option></select></label>
+            <label class="field">시작 시간<input id="ttTime" type="time" required /></label>
+          </div>
+          <label class="field">과목 이름<input id="ttName" type="text" placeholder="예: 교양 과목" required maxlength="40" /></label>
+          <button type="submit" class="btn primary">시간표 추가</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>GPA 계산기 (4.5 만점)</h2>
+        <div id="gpaRows" class="memo-form"></div>
+        <div class="row"><button type="button" class="btn ghost grow" id="gpaAdd">과목 추가</button></div>
+        <div class="next-box"><div class="label">평점</div><div class="count" id="gpaResult">–</div><div class="at" id="gpaSub">학점과 성적을 넣어줘</div></div>
+      </div>
+      <div class="card">
+        <h2>학점 체크</h2>
+        <div class="form-2">
+          <label class="field">목표 학점<input id="creditGoal" type="number" min="0" max="200" inputmode="numeric" /></label>
+          <label class="field">이수 학점<input id="creditDone" type="number" min="0" max="200" inputmode="numeric" /></label>
+        </div>
+        <div class="bar" style="margin-top:12px"><i id="creditBar" style="width:0%"></i></div>
+        <p class="hint" id="creditText"></p>
+      </div>
+    </section>
+
+    <!-- ===== 🔗 공식 채널 ===== -->
+    <section id="panel-links" role="tabpanel" aria-labelledby="tab-links" hidden>
+      <div class="card">
+        <h2>학교 공식</h2>
+        <div class="link-list">
+          <a class="link-item" href="https://www.sunmoon.ac.kr/" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>선문대학교 홈페이지</b><span class="sub">공지사항·학사안내 · sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+          <a class="link-item" href="http://ilove.sunmoon.ac.kr/main.do" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>입학처</b><span class="sub">합격자 조회·문서등록·합격증 출력·모집요강 · ilove.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+          <a class="link-item" href="https://lily.sunmoon.ac.kr/MainPortal.aspx" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>선문포털</b><span class="sub">학사종합정보·성적·등록 · lily.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+          <a class="link-item" href="https://smrc.sunmoon.ac.kr/dorm/index.asp" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>성화학숙(기숙사)</b><span class="sub">신입생 안내·선발기준 · smrc.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+          <a class="link-item" href="https://www.sunmoon.ac.kr/OT/page01.html" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>신입생 오리엔테이션 안내</b><span class="sub">수강신청·OT 일정 · sunmoon.ac.kr/OT</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+          <a class="link-item" href="https://lib.sunmoon.ac.kr/" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>중앙도서관</b><span class="sub">lib.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>장학 · 등록 안내</h2>
+        <div class="link-list">
+          <a class="link-item" href="https://www.kosaf.go.kr/ko/main.do" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>한국장학재단</b><span class="sub">국가장학금 신청·가구원 동의 · kosaf.go.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+          <a class="link-item" href="https://www.instagram.com/sunmoon_admission/" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>선문대 입학처 인스타</b><span class="sub">@sunmoon_admission · 충원·문서등록 안내</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>커뮤니티 · 교통</h2>
+        <div class="link-list">
+          <a class="link-item" href="https://sunmoon.everytime.kr/" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>에브리타임 선문대</b><span class="sub">새내기게시판·강의평·시간표 · sunmoon.everytime.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+          <a class="link-item" href="https://lily.sunmoon.ac.kr/Page2/About/SchoolBus.aspx" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>통학버스 안내</b><span class="sub">셔틀·서울 직통 고속버스 · lily.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+          <a class="link-item" href="https://lily.sunmoon.ac.kr/Page2/About/CityBus2.aspx" target="_blank" rel="noopener noreferrer"><span class="link-main"><b>시내버스 안내</b><span class="sub">순환5·970·971번 시간표 · lily.sunmoon.ac.kr</span></span><span class="link-go" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>전화번호</h2>
+        <p class="hint">탭해도 전화가 걸리지 않아. 우측 복사 버튼으로 번호를 복사해.</p>
+        <div class="link-list">
+          <div class="phone-row"><div class="phone-main"><b>성화학숙(기숙사)</b><span class="sub">041-530-8505~8507</span></div><span class="phone-num mono">041-530-8505</span><button type="button" class="copy-btn" data-copy="041-530-8505" aria-label="성화학숙 041-530-8505 복사">복사</button></div>
+          <div class="phone-row"><div class="phone-main"><b>학사팀</b><span class="sub">학사일정·수강신청 · 041-530-2141~2145</span></div><span class="phone-num mono">041-530-2141</span><button type="button" class="copy-btn" data-copy="041-530-2141" aria-label="학사팀 041-530-2141 복사">복사</button></div>
+          <div class="phone-row"><div class="phone-main"><b>학생지원팀</b><span class="sub">셔틀버스 문의</span></div><span class="phone-num mono">041-530-2152</span><button type="button" class="copy-btn" data-copy="041-530-2152" aria-label="학생지원팀 041-530-2152 복사">복사</button></div>
+          <div class="phone-row"><div class="phone-main"><b>한국장학재단 상담센터</b><span class="sub">국가장학금 신청·서류 문의</span></div><span class="phone-num mono">1599-2000</span><button type="button" class="copy-btn" data-copy="1599-2000" aria-label="한국장학재단 상담센터 1599-2000 복사">복사</button></div>
+        </div>
+        <p class="hint">링크는 새 탭에서 열려. 에브리타임은 학교 인증 후 열려.</p>
+      </div>
+    </section>
+
+    <!-- ===== 📝 내 꿀팁 메모 ===== -->
+    <section id="panel-memo" role="tabpanel" aria-labelledby="tab-memo" hidden>
+      <div class="card">
+        <h2>선문대 꿀팁 · 확인한 것만</h2>
+        <p class="hint">선문대 공식 홈페이지·입학처·성화학숙 안내에서 확인한 내용만 넣었어 (2026.12.29 확인). 항목마다 출처 링크가 있어. 해마다 바뀔 수 있으니 공지로 다시 확인해.</p>
+        <div class="sched-list">
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">천안아산역 셔틀은 무료, 8분</span></div><span class="s-note">KTX·SRT·1호선 아산역에서 캠퍼스까지 셔틀 무료. 천안역·천안터미널·온양온천역 방향은 1,000원. 출처: <a href="https://global.sunmoon.ac.kr/data/file/student01/guide_kor_admission_2027.pdf" target="_blank" rel="noopener">선문대 2027 모집요강 ↗</a></span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">기숙사는 신입생 1학기 전원 선발</span></div><span class="s-note">성화학숙은 입학 학년도 1학기 신청 신입생을 결격사유 없으면 전원 선발해. 신청 일정·2027 금액은 공지 확인 필요. 출처: <a href="https://smrc.sunmoon.ac.kr/dorm/index.asp" target="_blank" rel="noopener">성화학숙 신입생 안내 ↗</a></span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">문서등록·합격증 출력은 입학처에서만</span></div><span class="s-note">수시 문서등록과 합격증 출력은 입학처 홈페이지에서만 가능하고, 기간 내 등록하지 않으면 합격이 취소돼. 출처: <a href="http://ilove.sunmoon.ac.kr/main.do" target="_blank" rel="noopener">선문대 입학처 ↗</a></span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">수강신청은 장바구니부터</span></div><span class="s-note">장바구니 담기는 수강신청이 아니야. 2027-1학기 재학생 전산 수강신청은 2. 11. 11:00 ~ 2. 15. 17:00, 신입생 일정은 별도 공지 확인. 출처: <a href="https://sm.sunmoon.ac.kr/semiconductor/na/ntt/selectNttInfo.do?nttSn=1326691&mi=45385" target="_blank" rel="noopener">수강신청 일정 안내 ↗</a></span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">전자출결 앱 미리 설치</span></div><span class="s-note">실시간 전자출결시스템을 써. 플레이스토어에서 ‘선문대학교 전자출결’ 검색해 개강 전에 설치해둬. 출처: <a href="https://sm.sunmoon.ac.kr/semiconductor/na/ntt/selectNttInfo.do?nttSn=1326691&mi=45385" target="_blank" rel="noopener">수강신청 안내(전자출결) ↗</a></span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">에타 가입은 합격증으로 인증</span></div><span class="s-note">에브리타임 가입 후 실명 프로필에서 합격증을 올려 학교 인증해. 처리에 최대 72시간 걸릴 수 있어. 출처: <a href="https://www.instagram.com/p/DT_wa7eky_X/" target="_blank" rel="noopener">선문대 입학처 인스타 가입 안내 ↗</a></span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">서울 직통 고속버스 학생 할인</span></div><span class="s-note">서울경부↔선문대 동양고속버스, 학생 요금 7,200원(학생증 제시). 죽전·신갈영덕 경유, 매표소가 없어 고속버스 티머니 앱으로 발권. 출처: <a href="https://lily.sunmoon.ac.kr/Page2/About/SchoolBus.aspx" target="_blank" rel="noopener">통학버스 공식 안내 ↗</a></span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>대학생 공통 꿀팁</h2>
+        <p class="hint">어느 대학이든 쓰는 공통 꿀팁이야. 선문대 전용이랑 섞이지 않게 따로 뒀어.</p>
+        <div class="sched-list">
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">K-패스 등록하면 통학비 환급</span></div><span class="s-note">월 15회 이상 대중교통 이용 시 환급, 청년(만 19~34세) 30%. 출처: <a href="https://korea-pass.kr/info/intro.do" target="_blank" rel="noopener">K-패스 공식 누리집 ↗</a></span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">에브리타임은 탈퇴 후 재가입</span></div><span class="s-note">에타는 가입 후 학교 변경이 안 돼. 다른 학교 계정이 있으면 탈퇴하고 선문대로 다시 가입해야 해. 출처: <a href="https://everytime.kr/page/faq?category=account" target="_blank" rel="noopener">에브리타임 공식 FAQ ↗</a></span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">국가장학금은 신입생도 1차 신청 가능</span></div><span class="s-note">대학이 정해지기 전에도 신청할 수 있고, 가구원 동의까지 마쳐야 심사가 돼. 출처: <a href="https://www.kosaf.go.kr" target="_blank" rel="noopener">한국장학재단 ↗</a></span></div></div>
+          <div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">학교 메일로 Microsoft 365 무료 확인</span></div><span class="s-note">학교 이메일로 Office 365 Education 무료 사용이 되는지 먼저 확인해. 출처: <a href="https://www.microsoft.com/education" target="_blank" rel="noopener">Microsoft 교육용 안내 ↗</a></span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>내 꿀팁 메모</h2>
+        <p class="hint">에브리타임·인스타·학교 홈페이지에서 본 꿀팁을 적어 두는 스크랩장. 이 기기 브라우저(localStorage)에 저장돼.</p>
+        <input id="memoSearch" type="search" placeholder="제목·내용·분류로 검색" maxlength="60" aria-label="메모 검색" />
+        <div class="fchips" id="memoFilters" role="group" aria-label="분류 필터">
+          <button type="button" class="fchip" data-cat="전체" aria-pressed="true">전체</button>
+          <button type="button" class="fchip" data-cat="에타" aria-pressed="false">에타</button>
+          <button type="button" class="fchip" data-cat="인스타" aria-pressed="false">인스타</button>
+          <button type="button" class="fchip" data-cat="홈페이지" aria-pressed="false">홈페이지</button>
+          <button type="button" class="fchip" data-cat="유튜브" aria-pressed="false">유튜브</button>
+          <button type="button" class="fchip" data-cat="기타" aria-pressed="false">기타</button>
+        </div>
+        <div class="memo-list" id="memoList"></div>
+        <div class="empty" id="memoEmpty" role="status">
+          <b>아직 저장한 꿀팁이 없어</b>
+          <p>아래 ‘꿀팁 추가’로 첫 메모를 남겨봐. 에타·인스타에서 본 정보를 링크와 함께 적어 두면 나중에 바로 열 수 있어.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="memoFormTitle">꿀팁 추가</h2>
+        <form id="memoForm" class="memo-form" autocomplete="off">
+          <label class="field">제목
+            <input id="memoTitle" type="text" placeholder="예: 성화학숙 2인실 신청하기" required maxlength="80" />
+          </label>
+          <div class="form-2">
+            <label class="field">분류
+              <select id="memoCat">
+                <option>에타</option><option>인스타</option><option>홈페이지</option><option>유튜브</option><option>기타</option>
+              </select>
+            </label>
+            <label class="field">링크 (선택)
+              <input id="memoUrl" type="text" inputmode="url" placeholder="https://..." maxlength="300" />
+            </label>
+          </div>
+          <label class="field">메모 (선택)
+            <textarea id="memoBody" rows="3" placeholder="내용을 적어줘" maxlength="400"></textarea>
+          </label>
+          <div class="row">
+            <button type="submit" class="btn primary grow" id="memoSubmit">추가</button>
+            <button type="button" class="btn ghost" id="memoCancel" hidden>취소</button>
+            <button type="button" class="btn danger" id="memoDelete" hidden>삭제</button>
+          </div>
+        </form>
+        <p class="hint" id="memoError" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <p class="foot">2026.12.29 정리 기준 · 변동되는 일정·요금은 공식 공지를 확인해줘.</p>
+  </main>
+</div>
+
+<dialog id="settingsDialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="dlg-body">
+    <div class="row">
+      <h2 class="grow" id="settingsTitle">설정</h2>
+      <button type="button" class="btn small ghost" id="settingsClose">닫기</button>
+    </div>
+    <p class="hint">체크 상태와 꿀팁 메모는 이 기기 브라우저(localStorage)에만 저장돼. 기기를 바꾸기 전에 내보내기로 백업해둬.</p>
+    <button type="button" class="btn" id="exportBtn">데이터 내보내기 (JSON)</button>
+    <label class="btn" for="importFile" style="cursor:pointer">데이터 가져오기</label>
+    <input id="importFile" type="file" accept="application/json,.json" hidden />
+    <button type="button" class="btn danger" id="resetBtn">모든 데이터 초기화</button>
+    <p class="hint" id="settingsMsg" role="status"></p>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+var KEY = 'sunmooncampus-v1';
+var CATS = ['에타', '인스타', '홈페이지', '유튜브', '기타'];
+var TABS = ['sched', 'campus', 'major', 'links', 'memo'];
+var WK = ['일', '월', '화', '수', '목', '금', '토'];
+var CHECK_SVG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+var state = load();
+var editingMemo = null;
+var memoCat = '전체';
+var memoQuery = '';
+
+
+function load() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var d = JSON.parse(raw);
+      return {
+        checked: (d && d.checked && typeof d.checked === 'object' && !Array.isArray(d.checked)) ? d.checked : {},
+        notes: Array.isArray(d && d.notes) ? d.notes : [],
+        sched: Array.isArray(d && d.sched) ? d.sched : [],
+        transit: Array.isArray(d && d.transit) ? d.transit : [],
+        timetable: Array.isArray(d && d.timetable) ? d.timetable : [],
+        credit: (d && d.credit && typeof d.credit === 'object') ? d.credit : { goal: 17, done: 0 }
+      };
+    }
+  } catch (e) { /* 손상된 데이터는 빈 상태로 시작 */ }
+  return { checked: {}, notes: [], sched: [], transit: [], timetable: [], credit: { goal: 17, done: 0 } };
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+/* ---------- 날짜 (한국 시간 기준) ---------- */
+var KST_OFFSET = 9 * 3600 * 1000;
+function kstShifted() { return new Date(Date.now() + KST_OFFSET); }
+function kstTodayKey() {
+  var d = kstShifted();
+  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+}
+function daysBetween(fromKey, toKey) {
+  var a = Date.parse(fromKey + 'T00:00:00Z');
+  var b = Date.parse(toKey + 'T00:00:00Z');
+  return Math.round((b - a) / 86400000);
+}
+function wkOf(key) { return WK[new Date(key + 'T00:00:00Z').getUTCDay()]; }
+
+/* ---------- 필수·일정 데이터 ---------- */
+var OFFICIAL_SCHED = [
+  { id:'off-doc', type:'deadline', title:'수시 최종 충원 문서등록 마감', start:'2026-12-30T22:00:00+09:00', end:'2026-12-30T22:00:00+09:00', when:'2026. 12. 30.(수) 22:00까지', note:'수시 최초 문서등록 12. 21.~12. 23., 충원 문서등록 12. 24.~12. 29. 18:00, 최종 충원은 12. 30. 22:00까지. 문서등록·합격증 출력은 입학처 홈페이지에서만 가능해.', note2:'기간 내 문서등록하지 않으면 합격이 취소돼. 이미 등록했으면 체크해둬.', link:'http://ilove.sunmoon.ac.kr/main.do', linkLabel:'입학처 합격자 조회·문서등록' },
+  { id:'off-natl', type:'deadline', title:'국가장학금 1차 신청 마감', start:'2027-01-07T18:00:00+09:00', end:'2027-01-07T18:00:00+09:00', when:'2027. 1. 7.(목) 18:00', note:'2027-1학기 국가장학금 1차 신청 마감. 서류 제출·가구원 동의까지 마쳐야 심사가 돼.', note2:'소속대학이 선문대학교로 돼 있는지 신청내역에서 확인해.', link:'https://www.kosaf.go.kr/ko/main.do', linkLabel:'한국장학재단' },
+  { id:'off-course', type:'range', title:'2027-1학기 수강신청 (재학생 기준 · 신입생 공지 확인)', start:'2027-02-11T11:00:00+09:00', end:'2027-02-15T17:00:00+09:00', when:'2027. 2. 11.(목) 11:00 ~ 2. 15.(월) 17:00', note:'재학생 전산 수강신청 일정이야. 2차 장바구니 담기 2. 3. 10:00 ~ 2. 15. 17:00. 신입생 수강신청 일정은 별도 공지 확인 필요.', link:'https://sm.sunmoon.ac.kr/semiconductor/na/ntt/selectNttInfo.do?nttSn=1326691&mi=45385', linkLabel:'수강신청 일정 안내' },
+  { id:'off-tuition', type:'range', title:'등록금(본등록) 납부', start:'2027-02-10T09:00:00+09:00', end:'2027-02-12T16:00:00+09:00', when:'2027. 2. 10.(수) ~ 2. 12.(금) 16:00까지', note:'등록금 고지서는 입학처 홈페이지에서 출력하고, 지정 가상계좌로 납부해. 수시 문서등록만으로는 끝이 아니고 본등록까지 마쳐야 해.', note2:'기간 내 미납 시 등록 포기로 간주돼.', link:'http://ilove.sunmoon.ac.kr/main.do', linkLabel:'입학처 등록 안내' },
+  { id:'off-ot', type:'range', title:'신입생 오리엔테이션 (학사일정 기준 · 확인 필요)', start:'2027-02-23T00:00:00+09:00', end:'2027-02-23T23:59:59+09:00', when:'2027. 2. 23.(화) 예정', note:'학사일정표에 신입생 오리엔테이션 2. 23.으로 잡혀 있어. 학과별 장소·시간은 OT 안내 페이지와 학과 공지에서 확인 필요.', link:'https://www.sunmoon.ac.kr/OT/page01.html', linkLabel:'신입생 OT 안내' },
+  { id:'off-open', type:'range', title:'2027-1학기 개강', start:'2027-03-02T00:00:00+09:00', end:'2027-03-02T23:59:59+09:00', when:'2027. 3. 2.(화)', note:'2027-1학기 개강일. 전자출결 앱 설치와 시간표 확인을 미리 해둬.', link:'https://www.sunmoon.ac.kr/', linkLabel:'선문대 홈페이지' },
+  { id:'off-change', type:'range', title:'수강신청 정정기간', start:'2027-03-02T10:00:00+09:00', end:'2027-03-08T17:00:00+09:00', when:'2027. 3. 2.(화) 10:00 ~ 3. 8.(월) 17:00', note:'수강과목 최종 정정 기간이야. 수강포기는 3. 22. 10:00 ~ 3. 24. 17:00, 1과목까지 가능.' }
+];
+function schedItems() {
+  var mine = state.sched.map(function(it){ return { id: it.id, mine:true, type:'deadline', title: it.title, start: it.date+'T23:59:59+09:00', end: it.date+'T23:59:59+09:00', when: it.date.replace(/-/g,'. ')+' ('+wkOf(it.date)+')' }; });
+  return OFFICIAL_SCHED.concat(mine).sort(function(a,b){ return Date.parse(a.start) - Date.parse(b.start); });
+}
+
+var CHECKLIST = [
+  { id: 'sm-doc', title: '문서등록 완료 · 합격증 출력·보관', sub: '입학처 홈페이지에서 문서등록하고 합격증 출력해 폰·PC에 저장. 에타 학교 인증에도 합격증이 필요해.' },
+  { id: 'sm-natl', title: '국가장학금 신청 · 가구원 동의', sub: '1차 마감 2027. 1. 7. 18:00. 소속대학이 선문대학교인지 확인.' },
+  { id: 'sm-dorm', title: '성화학숙 신청 일정 확인', sub: '신입생 1학년 1학기는 전원 선발이지만 신청은 해야 해. 2027 신청 일정·금액은 성화학숙 공지 확인 필요 (문의 041-530-8505).' },
+  { id: 'sm-tuition', title: '등록금 고지서 출력 · 납부 계획', sub: '2027. 2. 10. ~ 2. 12. 16:00 · 입학처에서 고지서 출력 후 가상계좌 납부.' },
+  { id: 'sm-course', title: '신입생 수강신청 일정 확인', sub: '재학생은 2. 11.~2. 15. 신입생 일정은 OT 안내·학과 공지에서 확인.' },
+  { id: 'sm-ot', title: '신입생 오리엔테이션 장소·시간 확인', sub: '학사일정 기준 2027. 2. 23. 예정. 학과별 지정 장소는 추후 안내.' },
+  { id: 'sm-everytime', title: '에브리타임 선문대 가입·인증', sub: '합격증 업로드로 학교 인증, 처리 최대 72시간. 다른 학교 계정이 있으면 탈퇴 후 재가입.' },
+  { id: 'sm-attend', title: '전자출결 앱 설치', sub: '플레이스토어에서 선문대학교 전자출결 검색해 설치.' },
+  { id: 'sm-shuttle', title: '셔틀 승차장 위치 확인', sub: '천안아산역 셔틀은 무료·약 8분. 온양온천역·천안터미널 방향은 1,000원.' }
+];
+function schedStatus(it) {
+  var now = Date.now(), s = Date.parse(it.start), e = Date.parse(it.end);
+  var today = kstTodayKey();
+  var startKey = it.start.slice(0, 10), endKey = it.end.slice(0, 10);
+  if (it.type === 'deadline') {
+    if (now >= e) return { text: '마감', cls: 'off' };
+    var d = daysBetween(today, startKey);
+    return { text: d <= 0 ? 'D-DAY' : 'D-' + d, cls: d <= 3 ? 'warn' : '' };
+  }
+  if (now < s) {
+    var ds = daysBetween(today, startKey);
+    return { text: ds <= 0 ? '오늘 시작' : 'D-' + ds, cls: ds <= 7 ? 'warn' : '' };
+  }
+  if (now <= e) {
+    if (startKey === endKey) return { text: 'D-DAY', cls: 'warn' };
+    var de = daysBetween(today, endKey);
+    return { text: de <= 0 ? '오늘 마감' : '진행 중 · 종료 D-' + de, cls: 'warn' };
+  }
+  return { text: '종료', cls: 'off' };
+}
+function nextSched() {
+  var now = Date.now();
+  var list = schedItems().filter(function (it) { return !state.checked[it.id] && now <= Date.parse(it.end); });
+  list.sort(function (a, b) {
+    var aOn = Date.parse(a.start) <= now ? 0 : 1, bOn = Date.parse(b.start) <= now ? 0 : 1;
+    return aOn - bOn || Date.parse(a.start) - Date.parse(b.start);
+  });
+  return list[0] || null;
+}
+function renderNext() {
+  var it = nextSched();
+  var cnt = $('nextCount'), at = $('nextAt');
+  if (!it) { cnt.textContent = '–'; at.textContent = '남은 일정이 없어 (모두 완료했거나 지났어)'; renderHeadMeta(null); return; }
+  var st = schedStatus(it);
+  var now = Date.now();
+  var short = (it.type === 'deadline' || Date.parse(it.start) > now) ? st.text : '진행 중';
+  if (short.indexOf(' · ') >= 0) short = short.split(' · ')[0];
+  cnt.textContent = short;
+  at.textContent = it.title + ' · ' + it.when;
+  renderHeadMeta(short);
+}
+function renderHeadMeta(nextText) {
+  var d = kstShifted();
+  var s = '오늘 ' + (d.getUTCMonth() + 1) + '.' + d.getUTCDate() + ' (' + WK[d.getUTCDay()] + ')';
+  if (nextText) s += ' · 다음 ' + nextText;
+  $('headMeta').textContent = s;
+}
+var expandedSched = {};
+function renderSched() {
+  $('schedList').innerHTML = (schedItems().length ? schedItems().map(function (it) {
+    var done = !!state.checked[it.id];
+    var st = schedStatus(it);
+    var badge = done ? '<span class="badge ok">완료</span>' : '<span class="badge ' + st.cls + '">' + esc(st.text) + '</span>';
+    return '<div class="sched-item' + (done ? ' done' : '') + '">' +
+      '<button type="button" class="cbx" role="checkbox" aria-checked="' + (done ? 'true' : 'false') + '" data-check="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 완료 체크"><span class="box">' + CHECK_SVG + '</span></button>' +
+      '<div class="s-main">' +
+        '<div class="s-top"><div class="s-head"><span class="s-title">' + esc(it.title) + '</span>' + badge + '</div>' +
+        ((it.note || it.note2 || it.link) ?
+          '<button type="button" class="detail-btn" data-detail="' + esc(it.id) + '" aria-expanded="' + (expandedSched[it.id] ? 'true' : 'false') + '" aria-controls="sdetail-' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 세부 정보 ' + (expandedSched[it.id] ? '접기' : '보기') + '" title="세부정보">세부정보<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '') +
+        '</div>' +
+        '<span class="s-when">' + esc(it.when) + '</span>' +
+        ((it.note || it.note2 || it.link) ?
+          '<div class="s-detail" id="sdetail-' + esc(it.id) + '"' + (expandedSched[it.id] ? '' : ' hidden') + '>' +
+          (it.note ? '<span class="s-note">' + esc(it.note) + '</span>' : '') +
+          (it.note2 ? '<span class="s-note">' + esc(it.note2) + '</span>' : '') +
+          (it.link ? '<div class="row" style="margin-top:4px"><a class="btn small ghost" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">' + esc(it.linkLabel || '공지 보기') + ' ↗</a></div>' : '') +
+          '</div>' : '') +
+      '</div>' + (it.mine ? '<button type="button" class="btn small ghost" data-del-sched="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 삭제">삭제</button>' : '') + '</div>';
+  }).join('') : '<p class="hint">아직 넣은 일정이 없어. 아래에서 추가해줘.</p>');
+  bindChecks('schedList');
+  $('schedList').querySelectorAll('[data-detail]').forEach(function(b){ b.addEventListener('click', function(){
+    var id = b.dataset.detail;
+    if (expandedSched[id]) delete expandedSched[id]; else expandedSched[id] = true;
+    var panel = document.getElementById('sdetail-' + id);
+    var open = !!expandedSched[id];
+    if (panel) panel.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }); });
+  $('schedList').querySelectorAll('[data-del-sched]').forEach(function(b){ b.addEventListener('click', function(){ state.sched = state.sched.filter(function(x){ return x.id !== b.dataset.delSched; }); save(); renderSched(); renderNext(); }); });
+}
+function renderChecklist() {
+  $('checkList').innerHTML = CHECKLIST.map(function (c) {
+    var done = !!state.checked[c.id];
+    return '<div class="sched-item' + (done ? ' done' : '') + '">' +
+      '<button type="button" class="cbx" role="checkbox" aria-checked="' + (done ? 'true' : 'false') + '" data-check="' + esc(c.id) + '" aria-label="' + esc(c.title) + ' 체크"><span class="box">' + CHECK_SVG + '</span></button>' +
+      '<div class="s-main">' +
+        '<div class="s-top"><span class="s-title">' + esc(c.title) + '</span>' + (done ? '<span class="badge ok">완료</span>' : '') + '</div>' +
+        '<span class="s-note">' + esc(c.sub) + '</span>' +
+      '</div></div>';
+  }).join('');
+  bindChecks('checkList');
+}
+function bindChecks(containerId) {
+  $(containerId).querySelectorAll('[data-check]').forEach(function (b) {
+    b.addEventListener('click', function () { toggleCheck(b.dataset.check); });
+  });
+}
+function toggleCheck(id) {
+  if (state.checked[id]) delete state.checked[id]; else state.checked[id] = true;
+  save();
+  renderSched(); renderChecklist(); renderNext();
+}
+
+/* ---------- 내 꿀팁 메모 ---------- */
+function normalizeUrl(v) {
+  v = String(v || '').trim();
+  if (!v) return '';
+  if (!/^[a-z][a-z0-9+.\-]*:/i.test(v)) v = 'https://' + v;
+  return /^https?:\/\//i.test(v) ? v : '';
+}
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } }
+function fmtCreated(ms) {
+  if (!ms) return '';
+  var d = new Date(ms + KST_OFFSET);
+  return d.getUTCFullYear() + '.' + (d.getUTCMonth() + 1) + '.' + d.getUTCDate();
+}
+function renderNotes() {
+  var q = memoQuery.trim().toLowerCase();
+  var list = state.notes.filter(function (n) {
+    if (memoCat !== '전체' && n.cat !== memoCat) return false;
+    if (!q) return true;
+    return (String(n.title || '') + ' ' + String(n.body || '') + ' ' + String(n.cat || '')).toLowerCase().indexOf(q) >= 0;
+  }).slice().sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
+
+  $('memoFilters').querySelectorAll('[data-cat]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', btn.dataset.cat === memoCat ? 'true' : 'false');
+  });
+
+  $('memoList').innerHTML = list.map(function (n) {
+    var url = normalizeUrl(n.url);
+    var linkBtn = url ? '<a class="btn small" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(hostOf(url)) + ' ↗</a>' : '';
+    return '<article class="memo-item">' +
+      '<div class="memo-top"><span class="badge">' + esc(n.cat || '기타') + '</span><span class="memo-date mono">' + esc(fmtCreated(n.created)) + '</span></div>' +
+      '<h3>' + esc(n.title) + '</h3>' +
+      (n.body ? '<p class="memo-body">' + esc(n.body) + '</p>' : '') +
+      '<div class="memo-actions">' + linkBtn +
+        '<button type="button" class="btn small ghost" data-edit="' + esc(n.id) + '">수정</button>' +
+        '<button type="button" class="btn small danger" data-del="' + esc(n.id) + '">삭제</button>' +
+      '</div></article>';
+  }).join('');
+  $('memoList').querySelectorAll('[data-edit]').forEach(function (b) {
+    b.addEventListener('click', function () { startEditMemo(b.dataset.edit); });
+  });
+  $('memoList').querySelectorAll('[data-del]').forEach(function (b) {
+    b.addEventListener('click', function () { deleteMemo(b.dataset.del); });
+  });
+
+  var emp = $('memoEmpty');
+  if (state.notes.length === 0) {
+    emp.hidden = false;
+    emp.innerHTML = '<b>아직 저장한 꿀팁이 없어</b><p>아래 ‘꿀팁 추가’로 첫 메모를 남겨봐. 에타·인스타에서 본 정보를 링크와 함께 적어 두면 나중에 바로 열 수 있어.</p>';
+  } else if (list.length === 0) {
+    emp.hidden = false;
+    emp.innerHTML = '<b>조건에 맞는 메모가 없어</b><p>검색어나 분류 필터를 바꿔봐.</p>';
+  } else {
+    emp.hidden = true;
+  }
+}
+function startEditMemo(id) {
+  var n = state.notes.find(function (x) { return x.id === id; });
+  if (!n) return;
+  editingMemo = id;
+  $('memoTitle').value = n.title || '';
+  $('memoCat').value = CATS.indexOf(n.cat) >= 0 ? n.cat : '기타';
+  $('memoUrl').value = n.url || '';
+  $('memoBody').value = n.body || '';
+  $('memoFormTitle').textContent = '꿀팁 수정';
+  $('memoSubmit').textContent = '저장';
+  $('memoCancel').hidden = false;
+  $('memoDelete').hidden = false;
+  $('memoError').hidden = true;
+  $('memoForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  $('memoTitle').focus({ preventScroll: true });
+}
+function resetMemoForm() {
+  editingMemo = null;
+  $('memoForm').reset();
+  $('memoCat').value = '에타';
+  $('memoFormTitle').textContent = '꿀팁 추가';
+  $('memoSubmit').textContent = '추가';
+  $('memoCancel').hidden = true;
+  $('memoDelete').hidden = true;
+  $('memoError').hidden = true;
+}
+function deleteMemo(id) {
+  state.notes = state.notes.filter(function (x) { return x.id !== id; });
+  save();
+  if (editingMemo === id) resetMemoForm();
+  renderNotes();
+}
+$('memoForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var title = $('memoTitle').value.trim();
+  var rawUrl = $('memoUrl').value.trim();
+  var body = $('memoBody').value.trim();
+  var cat = $('memoCat').value;
+  var err = $('memoError');
+  if (!title) { err.textContent = '제목을 입력해줘.'; err.hidden = false; return; }
+  var url = '';
+  if (rawUrl) {
+    url = normalizeUrl(rawUrl);
+    if (!url) { err.textContent = '링크는 http:// 또는 https:// 주소로 넣어줘.'; err.hidden = false; return; }
+  }
+  err.hidden = true;
+  if (editingMemo) {
+    var n = state.notes.find(function (x) { return x.id === editingMemo; });
+    if (n) { n.title = title; n.cat = cat; n.url = url; n.body = body; n.updated = Date.now(); }
+  } else {
+    state.notes.push({ id: uid(), title: title, cat: cat, url: url, body: body, created: Date.now() });
+  }
+  save(); resetMemoForm(); renderNotes();
+});
+$('memoCancel').addEventListener('click', resetMemoForm);
+$('memoDelete').addEventListener('click', function () { if (editingMemo) deleteMemo(editingMemo); });
+$('memoSearch').addEventListener('input', function () { memoQuery = $('memoSearch').value; renderNotes(); });
+$('memoFilters').querySelectorAll('[data-cat]').forEach(function (btn) {
+  btn.addEventListener('click', function () { memoCat = btn.dataset.cat; renderNotes(); });
+});
+
+/* ---------- 탭 ---------- */
+function showTab(name, fromUser) {
+  if (TABS.indexOf(name) < 0) name = 'sched';
+  document.querySelectorAll('.tab').forEach(function (b) {
+    var on = b.dataset.tab === name;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+  });
+  TABS.forEach(function (n) { $('panel-' + n).hidden = n !== name; });
+  if (fromUser) {
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  if (name === 'sched') { renderSched(); renderChecklist(); renderNext(); }
+  if (name === 'memo') renderNotes();
+}
+document.querySelectorAll('.tab').forEach(function (b) {
+  b.addEventListener('click', function () { showTab(b.dataset.tab, true); });
+});
+$('tabbar').addEventListener('keydown', function (e) {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  next.focus(); showTab(next.dataset.tab, true);
+});
+window.addEventListener('hashchange', function () {
+  var h = (location.hash || '').replace('#', '');
+  if (TABS.indexOf(h) >= 0) showTab(h, false);
+});
+
+/* ---------- 설정 ---------- */
+var dlg = $('settingsDialog');
+$('settingsBtn').addEventListener('click', function () {
+  $('settingsBtn').classList.add('on');
+  $('settingsBtn').setAttribute('aria-expanded', 'true');
+  $('settingsMsg').textContent = '';
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+});
+function closeSettings() {
+  $('settingsBtn').classList.remove('on');
+  $('settingsBtn').setAttribute('aria-expanded', 'false');
+  if (dlg.open && typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+}
+$('settingsClose').addEventListener('click', closeSettings);
+dlg.addEventListener('close', function () {
+  $('settingsBtn').classList.remove('on');
+  $('settingsBtn').setAttribute('aria-expanded', 'false');
+});
+dlg.addEventListener('click', function (e) { if (e.target === dlg) closeSettings(); });
+$('exportBtn').addEventListener('click', function () {
+  var out = { app: 'sunmooncampus', version: 3, exportedAt: new Date().toISOString(), checked: state.checked, notes: state.notes, sched: state.sched, transit: state.transit, timetable: state.timetable, credit: state.credit };
+  var blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'jaeyuncampus-backup.json';
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  $('settingsMsg').textContent = '백업 파일을 내려받았어.';
+});
+$('importFile').addEventListener('change', function (e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  f.text().then(function (txt) {
+    var d = JSON.parse(txt);
+    if (!d || !Array.isArray(d.notes) || !d.checked || typeof d.checked !== 'object' || Array.isArray(d.checked)) throw new Error('형식 오류');
+    state = { checked: d.checked, notes: d.notes, sched: Array.isArray(d.sched)?d.sched:[], transit: Array.isArray(d.transit)?d.transit:[], timetable: Array.isArray(d.timetable)?d.timetable:[], credit: (d.credit&&typeof d.credit==='object')?d.credit:{goal:17,done:0} };
+    save(); resetMemoForm();
+    renderAll();
+    $('settingsMsg').textContent = '데이터를 가져왔어.';
+  }).catch(function () {
+    $('settingsMsg').textContent = '가져오지 못했어. JaeyunCampus 백업 파일인지 확인해줘.';
+  });
+  e.target.value = '';
+});
+$('resetBtn').addEventListener('click', function () {
+  if (!confirm('체크 상태와 꿀팁 메모를 전부 지울까? 되돌릴 수 없어.')) return;
+  state = { checked: {}, notes: [], sched: [], transit: [], timetable: [], credit: { goal: 17, done: 0 } };
+  save(); resetMemoForm();
+  renderAll();
+  $('settingsMsg').textContent = '전부 초기화했어.';
+});
+
+/* ---------- 번호 복사 (전화 연결 없음) ---------- */
+var toastTimer = null;
+function showToast(msg) {
+  var t = $('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1800);
+}
+function fallbackCopy(txt) {
+  var ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select(); ta.setSelectionRange(0, txt.length);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyPhone(btn) {
+  var num = btn.getAttribute('data-copy') || '';
+  if (!num) return;
+  function done(ok) {
+    if (!ok) { showToast('복사에 실패했어요. 번호를 길게 눌러 복사해줘'); return; }
+    showToast('번호 복사했어요');
+    btn.classList.add('done');
+    btn.textContent = '복사됨';
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function () { btn.classList.remove('done'); btn.textContent = '복사'; }, 1400);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(num).then(function () { done(true); }).catch(function () { done(fallbackCopy(num)); });
+  } else {
+    done(fallbackCopy(num));
+  }
+}
+document.querySelectorAll('.copy-btn[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () { copyPhone(b); });
+});
+
+
+/* ---------- 직접 입력: 일정·교통·시간표·GPA·학점 ---------- */
+function emptyHint(t){ return '<p class="hint">'+t+'</p>'; }
+$('schedForm').addEventListener('submit', function(e){ e.preventDefault();
+  var t=$('schedTitle').value.trim(), d=$('schedDate').value; if(!t||!d) return;
+  state.sched.push({id:uid(), title:t, date:d}); save(); e.target.reset(); renderSched(); renderNext(); showToast('일정 추가했어요'); });
+function renderTransit(){
+  var list=state.transit.slice().sort(function(a,b){return a.time<b.time?-1:1;});
+  $('transitList').innerHTML=list.length?list.map(function(it){
+    return '<div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">'+esc(it.name)+'</span><span class="badge">'+esc(it.time)+'</span></div></div><button type="button" class="btn small ghost" data-del-transit="'+esc(it.id)+'" aria-label="'+esc(it.name)+' '+esc(it.time)+' 삭제">삭제</button></div>';
+  }).join(''):emptyHint('아직 넣은 시간이 없어.');
+  $('transitList').querySelectorAll('[data-del-transit]').forEach(function(b){b.addEventListener('click',function(){state.transit=state.transit.filter(function(x){return x.id!==b.dataset.delTransit;});save();renderTransit();});});
+  var now=new Date(), cur=now.getHours()*60+now.getMinutes(), next=null;
+  list.forEach(function(it){var p=it.time.split(':'),m=+p[0]*60+ +p[1]; if(m>=cur&&!next) next={it:it,left:m-cur};});
+  if(next){$('nextBus').textContent=next.left===0?'지금':next.left+'분 뒤';$('nextBusAt').textContent=next.it.name+' · '+next.it.time;}
+  else{$('nextBus').textContent='–';$('nextBusAt').textContent=list.length?'오늘 남은 출발이 없어':'등록된 시간이 없어';}
+}
+$('transitForm').addEventListener('submit',function(e){e.preventDefault();
+  var n=$('transitName').value.trim(),t=$('transitTime').value; if(!n||!t)return;
+  state.transit.push({id:uid(),name:n,time:t});save();e.target.reset();renderTransit();showToast('시간 추가했어요');});
+var DAYORDER={'월':0,'화':1,'수':2,'목':3,'금':4,'토':5};
+function renderTT(){
+  var list=state.timetable.slice().sort(function(a,b){return (DAYORDER[a.day]-DAYORDER[b.day])||(a.time<b.time?-1:1);});
+  $('ttList').innerHTML=list.length?list.map(function(it){
+    return '<div class="sched-item"><div class="s-main"><div class="s-top"><span class="s-title">'+esc(it.day)+' '+esc(it.time)+' · '+esc(it.name)+'</span></div></div><button type="button" class="btn small ghost" data-del-tt="'+esc(it.id)+'" aria-label="'+esc(it.name)+' 삭제">삭제</button></div>';
+  }).join(''):emptyHint('아직 넣은 과목이 없어.');
+  $('ttList').querySelectorAll('[data-del-tt]').forEach(function(b){b.addEventListener('click',function(){state.timetable=state.timetable.filter(function(x){return x.id!==b.dataset.delTt;});save();renderTT();});});
+}
+$('ttForm').addEventListener('submit',function(e){e.preventDefault();
+  var n=$('ttName').value.trim(),t=$('ttTime').value; if(!n||!t)return;
+  state.timetable.push({id:uid(),day:$('ttDay').value,time:t,name:n});save();$('ttName').value='';renderTT();showToast('시간표 추가했어요');});
+var GRADES=[['A+',4.5],['A0',4.0],['B+',3.5],['B0',3.0],['C+',2.5],['C0',2.0],['D+',1.5],['D0',1.0],['F',0]];
+function gpaRow(){
+  var div=document.createElement('div'); div.className='gpa-row';
+  div.innerHTML='<label class="field">과목<input type="text" class="g-name" maxlength="30" placeholder="과목명" /></label>'+
+    '<label class="field">학점<input type="number" class="g-cr" min="0" max="6" step="0.5" inputmode="decimal" placeholder="3" /></label>'+
+    '<label class="field">성적<select class="g-gr">'+GRADES.map(function(g){return '<option value="'+g[1]+'">'+g[0]+'</option>';}).join('')+'</select></label>'+
+    '<button type="button" class="btn small ghost g-del" aria-label="과목 삭제">삭제</button>';
+  div.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',calcGPA);});
+  div.querySelector('.g-del').addEventListener('click',function(){div.remove();calcGPA();});
+  $('gpaRows').appendChild(div);
+}
+function calcGPA(){
+  var sum=0,cr=0;
+  $('gpaRows').querySelectorAll('.gpa-row').forEach(function(r){
+    var c=parseFloat(r.querySelector('.g-cr').value); if(!(c>0))return;
+    sum+=c*parseFloat(r.querySelector('.g-gr').value); cr+=c;
+  });
+  $('gpaResult').textContent=cr?(sum/cr).toFixed(2):'–';
+  $('gpaSub').textContent=cr?('총 '+cr+'학점 기준'):'학점과 성적을 넣어줘';
+}
+$('gpaAdd').addEventListener('click',gpaRow);
+function renderCredit(){
+  var goal=state.credit.goal||0,done=state.credit.done||0;
+  $('creditGoal').value=goal||'';$('creditDone').value=done||'';
+  var pct=goal>0?Math.min(100,Math.round(done/goal*100)):0;
+  $('creditBar').style.width=pct+'%';
+  $('creditText').textContent=goal>0?(done+' / '+goal+'학점 · '+pct+'%'):'목표 학점을 넣어줘';
+}
+['creditGoal','creditDone'].forEach(function(id){$(id).addEventListener('input',function(){
+  state.credit={goal:parseFloat($('creditGoal').value)||0,done:parseFloat($('creditDone').value)||0};save();renderCredit();});});
+function renderAll(){renderSched();renderChecklist();renderNext();renderTransit();renderTT();renderCredit();renderNotes();}
+
+/* ---------- 시작 ---------- */
+gpaRow(); gpaRow(); gpaRow();
+renderAll();
+resetMemoForm();
+var initHash = (location.hash || '').replace('#', '');
+showTab(TABS.indexOf(initHash) >= 0 ? initHash : 'sched', false);
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  navigator.serviceWorker.register('./sw.js').catch(function () {});
+}
+</script>
+</body>
+</html>

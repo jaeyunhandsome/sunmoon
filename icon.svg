@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SunmoonCampus">
+  <rect width="512" height="512" fill="#090c10"/>
+  <g fill="none" stroke="#a78bfa" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M256 140 L404 214 L256 288 L108 214 Z"/>
+    <path d="M168 242 L168 316 C168 356 344 356 344 316 L344 242"/>
+  </g>
+  <path d="M404 214 L404 318" fill="none" stroke="#a78bfa" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="404" cy="344" r="17" fill="#a78bfa"/>
+</svg>
