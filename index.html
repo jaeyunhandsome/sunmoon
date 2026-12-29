@@ -257,6 +257,15 @@
     color: var(--quiet); cursor: pointer;
   }
   .detail-btn:hover { color: var(--purple); }
+  .s-actions { display: flex; justify-content: flex-end; margin-top: 2px; }
+  .s-del-btn {
+    appearance: none; -webkit-appearance: none;
+    min-height: 32px; padding: 0 10px; margin-right: -6px;
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+    background: transparent; border: 0; border-radius: 10px;
+    color: var(--quiet); cursor: pointer;
+  }
+  .s-del-btn:hover { color: var(--danger, #f87171); }
   .detail-btn svg { transition: transform 150ms ease-out; }
   .detail-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
   .s-detail { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
@@ -475,7 +484,7 @@
       <div class="card">
         <h2>주요 일정</h2>
         <div class="sched-list" id="schedList"></div>
-        <p class="hint">공식 공지에서 확인한 일정을 넣어뒀어 (2026.12.29 확인). 일정은 아래에서 추가할 수 있고, 각 일정 오른쪽 삭제 버튼으로 지울 수 있어.</p>
+        <p class="hint">공식 공지에서 확인한 일정을 넣어뒀어 (2026.12.29 확인). 일정은 아래에서 추가할 수 있고, 각 일정 아래 삭제 버튼으로 지울 수 있어.</p>
         <form id="schedForm" class="memo-form" autocomplete="off">
           <div class="form-2">
             <label class="field">일정 이름<input id="schedTitle" type="text" placeholder="예: 등록금 납부 마감" required maxlength="60" /></label>
@@ -912,7 +921,8 @@ function renderSched() {
           (it.note2 ? '<span class="s-note">' + esc(it.note2) + '</span>' : '') +
           (it.link ? '<div class="row" style="margin-top:4px"><a class="btn small ghost" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">' + esc(it.linkLabel || '공지 보기') + ' ↗</a></div>' : '') +
           '</div>' : '') +
-      '</div>' + '<button type="button" class="btn small ghost" data-del-sched="' + esc(it.id) + '" data-mine="' + (it.mine ? '1' : '') + '" aria-label="' + esc(it.title) + ' 삭제">삭제</button></div>';
+        '<div class="s-actions"><button type="button" class="s-del-btn" data-del-sched="' + esc(it.id) + '" data-mine="' + (it.mine ? '1' : '') + '" aria-label="' + esc(it.title) + ' 삭제">삭제</button></div>' +
+      '</div></div>';
   }).join('') : '<p class="hint">아직 넣은 일정이 없어. 아래에서 추가해줘.</p>');
   bindChecks('schedList');
   $('schedList').querySelectorAll('[data-detail]').forEach(function(b){ b.addEventListener('click', function(){
