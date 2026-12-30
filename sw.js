@@ -1,11 +1,11 @@
 /* SunmoonCampus(sunmoon) 서비스워커 — 홈 화면 설치와 오프라인 실행용.
    network-first: 온라인이면 항상 최신 파일을 받고, 오프라인일 때만 캐시로 폴백한다. */
-var CACHE = "sunmoon-v4";
+var CACHE = "sunmoon-v5";
 var CACHE_PREFIX = "sunmoon-";
 var ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest?v=1",
+  "./manifest.webmanifest?v=2",
   "./icon.svg"
 ];
 

@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jaeyunhandsome.github.io/sunmoon/icon-512.png" />
 <meta property="og:locale" content="ko_KR" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg?v=1" />
-<link rel="manifest" href="./manifest.webmanifest?v=1" />
+<link rel="manifest" href="./manifest.webmanifest?v=2" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -443,6 +443,77 @@
   .bar > i { display: block; height: 100%; background: var(--purple); border-radius: 999px; transition: width .25s; }
   .gpa-row { display: grid; grid-template-columns: 1fr 92px 104px auto; gap: 8px; align-items: end; }
   @media (max-width: 560px) { .gpa-row { grid-template-columns: 1fr 76px 92px auto; } }
+
+  /* ---------- 홈 카드형 + 하단 탭바 (스크린샷 스타일) ---------- */
+  .wrap { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .top {
+    position: static; margin: 0 auto; max-width: 860px; width: 100%;
+    padding: calc(18px + env(safe-area-inset-top)) 2px 12px;
+    background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 0;
+  }
+  .brand h1 { font-size: 27px; font-weight: 800; color: var(--purple); letter-spacing: -0.02em; }
+  .brand-sub { font-size: 12.5px; margin-top: 2px; }
+  main { gap: 14px; }
+  .card { background: #161a22; border-color: rgba(255,255,255,.04); border-radius: 22px; padding: 18px; }
+  .card h2 { font-size: 17px; }
+  .toast { bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .bottombar {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 50;
+    width: min(860px, calc(100% - 20px));
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
+    padding: 8px 6px calc(8px);
+    background: rgba(24, 28, 37, .97); border: 1px solid var(--line); border-radius: 26px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.5);
+  }
+  .bottombar .tab {
+    flex-direction: column; gap: 3px; min-height: 52px; padding: 4px 2px;
+    font-size: 11.5px; font-weight: 600; color: var(--faint); border-radius: 18px;
+  }
+  .bottombar .tab svg { display: block; }
+  .bottombar .tab[aria-selected="true"] { background: transparent; color: var(--text); font-weight: 800; }
+  .bottombar .tab[aria-selected="true"] svg { color: var(--purple); }
+  .banner-card { cursor: pointer; text-align: left; width: 100%; font: inherit; color: inherit; }
+  .banner-card .b-title { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 4px; }
+  .banner-card .b-sub { margin-top: 5px; font-size: 13.5px; color: var(--quiet); line-height: 1.55; }
+  .icon-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .icon-menu {
+    appearance: none; border: 0; background: transparent; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    padding: 6px 2px; min-height: 76px; color: var(--text); font-size: 12px; font-weight: 600;
+    text-decoration: none; text-align: center; border-radius: 16px;
+  }
+  .icon-menu:active { transform: scale(.96); }
+  .icon-menu .im-ico {
+    width: 48px; height: 48px; border-radius: 16px;
+    background: var(--fill); border: 1px solid var(--line); color: var(--purple);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .half-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .half-card { cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; min-height: 118px; justify-content: flex-start; }
+  .half-card .hc-title { font-size: 16px; font-weight: 800; }
+  .half-card .hc-sub { margin-top: 5px; font-size: 13px; color: var(--quiet); line-height: 1.5; }
+  .half-card .hc-big { margin-top: auto; font-size: 24px; font-weight: 800; color: var(--purple); font-family: var(--mono); letter-spacing: -0.02em; }
+  .notice-list { display: flex; flex-direction: column; }
+  .notice-row {
+    display: flex; align-items: center; gap: 8px; padding: 10px 2px;
+    border-top: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 14px; min-width: 0;
+  }
+  .notice-row:first-child { border-top: 0; padding-top: 2px; }
+  .notice-row .n-title { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .notice-row .n-go { color: var(--faint); flex: 0 0 auto; }
+  .home-sched-row { display: flex; gap: 12px; align-items: baseline; padding: 9px 2px; border-top: 1px solid var(--line); min-width: 0; }
+  .home-sched-row:first-child { border-top: 0; padding-top: 2px; }
+  .home-sched-row .hs-date { flex: 0 0 auto; font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--purple); white-space: nowrap; }
+  .home-sched-row .hs-title { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-head .more-link { appearance: none; border: 0; background: transparent; color: var(--quiet); font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px 2px; white-space: nowrap; }
+  @media (min-width: 900px) {
+    .wrap { display: block; padding: 0 16px calc(116px + env(safe-area-inset-bottom)); min-height: 100vh; }
+    .top { width: 100%; height: auto; overflow: visible; padding: calc(26px + env(safe-area-inset-top)) 2px 14px; border-right: 0; background: transparent; }
+    main { padding: 0; }
+    .bottombar .tab { font-size: 12.5px; }
+  }
 </style>
 </head>
 <body>
@@ -450,26 +521,66 @@
   <header class="top" id="top">
     <div class="brand">
       <div>
-        <h1>SunmoonCampus</h1>
-        <p class="brand-sub">선문대학교 아산캠퍼스</p>
+        <h1>선문대 아산캠</h1>
+        <p class="brand-sub">SunmoonCampus · 선문대학교 아산캠퍼스</p>
       </div>
       <div class="brand-tools">
         <span id="headMeta" class="head-meta mono"></span>
         <button type="button" id="settingsBtn" class="settings-gear" aria-haspopup="dialog" aria-controls="settingsDialog" aria-expanded="false" aria-label="설정 열기" title="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
     </div>
-    <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴">
-      <button type="button" class="tab" role="tab" id="tab-sched" data-tab="sched" aria-selected="true" aria-controls="panel-sched"><span class="t-ico" aria-hidden="true">📌</span><span class="t-short">일정</span><span class="t-long">필수·일정</span></button>
-      <button type="button" class="tab" role="tab" id="tab-campus" data-tab="campus" aria-selected="false" aria-controls="panel-campus" tabindex="-1"><span class="t-ico" aria-hidden="true">🚌</span><span class="t-short">교통</span><span class="t-long">교통·캠퍼스</span></button>
-      <button type="button" class="tab" role="tab" id="tab-major" data-tab="major" aria-selected="false" aria-controls="panel-major" tabindex="-1"><span class="t-ico" aria-hidden="true">🎓</span><span class="t-short">전공</span><span class="t-long">전공·학점</span></button>
-      <button type="button" class="tab" role="tab" id="tab-links" data-tab="links" aria-selected="false" aria-controls="panel-links" tabindex="-1"><span class="t-ico" aria-hidden="true">🔗</span><span class="t-short">채널</span><span class="t-long">공식 채널</span></button>
-      <button type="button" class="tab" role="tab" id="tab-memo" data-tab="memo" aria-selected="false" aria-controls="panel-memo" tabindex="-1"><span class="t-ico" aria-hidden="true">📝</span><span class="t-short">꿀팁</span><span class="t-long">꿀팁 메모</span></button>
-    </nav>
   </header>
 
   <main id="main">
+
+    <!-- ===== 홈 ===== -->
+    <section id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+      <button type="button" class="card banner-card" data-goto="links">
+        <span class="b-title">우리 학교 공지도 볼 수 있어요 <span aria-hidden="true">›</span></span>
+        <span class="b-sub">학교 홈페이지·입학처·성화학숙 공지를 공식 채널에서 바로 열 수 있어요.</span>
+      </button>
+
+      <div class="card">
+        <div class="icon-row">
+          <button type="button" class="icon-menu" data-goto="campus"><span class="im-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span>캠퍼스 맵</button>
+          <a class="icon-menu" href="https://www.sunmoon.ac.kr/" target="_blank" rel="noopener noreferrer"><span class="im-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>학교 사이트</a>
+          <button type="button" class="icon-menu" data-goto="sched"><span class="im-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>학사일정</button>
+          <button type="button" class="icon-menu" data-goto="major"><span class="im-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5M21.5 9.5V15"/></svg></span>전공·학점</button>
+          <button type="button" class="icon-menu" data-goto="more"><span class="im-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>전체</button>
+        </div>
+      </div>
+
+      <div class="half-grid">
+        <button type="button" class="card half-card" data-goto="sched">
+          <span class="hc-title">다음 일정</span>
+          <span class="hc-sub" id="homeNextAt">불러오는 중…</span>
+          <span class="hc-big" id="homeNextCount">–</span>
+        </button>
+        <button type="button" class="card half-card" data-goto="campus">
+          <span class="hc-title">셔틀버스</span>
+          <span class="hc-sub">천안아산역 ↔ 아산캠퍼스</span>
+          <span class="hc-big">무료 · 8분</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>공지사항</h2><button type="button" class="more-link" data-goto="links">공식 채널 ›</button></div>
+        <div class="notice-list">
+          <a class="notice-row" href="https://www.sunmoon.ac.kr/" target="_blank" rel="noopener noreferrer"><span class="n-title">선문대학교 홈페이지 공지사항</span><span class="n-go" aria-hidden="true">›</span></a>
+          <a class="notice-row" href="http://ilove.sunmoon.ac.kr/main.do" target="_blank" rel="noopener noreferrer"><span class="n-title">입학처 · 합격자 조회 · 문서등록</span><span class="n-go" aria-hidden="true">›</span></a>
+          <a class="notice-row" href="https://smrc.sunmoon.ac.kr/dorm/index.asp" target="_blank" rel="noopener noreferrer"><span class="n-title">성화학숙(기숙사) 신입생 안내</span><span class="n-go" aria-hidden="true">›</span></a>
+          <a class="notice-row" href="https://www.sunmoon.ac.kr/OT/page01.html" target="_blank" rel="noopener noreferrer"><span class="n-title">신입생 오리엔테이션 안내</span><span class="n-go" aria-hidden="true">›</span></a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>학사일정</h2><button type="button" class="more-link" data-goto="sched">일정 전체 ›</button></div>
+        <div id="homeSched"></div>
+      </div>
+    </section>
+
     <!-- ===== 📌 필수·일정 ===== -->
-    <section id="panel-sched" role="tabpanel" aria-labelledby="tab-sched">
+    <section id="panel-sched" role="tabpanel" aria-labelledby="tab-sched" hidden>
       <div class="card">
         <p class="eyebrow">2027학년도 1학기 · 선문대학교 아산캠퍼스</p>
         <h2>필수 일정 한눈에</h2>
@@ -575,7 +686,7 @@
     </section>
 
     <!-- ===== 🎓 전공·학점 ===== -->
-    <section id="panel-major" role="tabpanel" aria-labelledby="tab-major" hidden>
+    <section id="panel-major" role="tabpanel" aria-labelledby="tab-more" hidden>
       <div class="card">
         <h2>학부·학과 안내 (2027학년도 모집 기준)</h2>
         <p class="hint">계열 모집과 개별 모집이 섞여 있어. 본인 모집단위가 어느 계열인지 모집요강에서 확인해.</p>
@@ -638,7 +749,7 @@
     </section>
 
     <!-- ===== 🔗 공식 채널 ===== -->
-    <section id="panel-links" role="tabpanel" aria-labelledby="tab-links" hidden>
+    <section id="panel-links" role="tabpanel" aria-labelledby="tab-more" hidden>
       <div class="card">
         <h2>학교 공식</h2>
         <div class="link-list">
@@ -751,8 +862,30 @@
       </div>
     </section>
 
+
+    <!-- ===== 더보기 ===== -->
+    <section id="panel-more" role="tabpanel" aria-labelledby="tab-more" hidden>
+      <div class="card">
+        <h2>더보기</h2>
+        <div class="link-list">
+          <button type="button" class="link-item" data-goto="major" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="link-main"><b>전공·학점</b><span class="sub">학부·학과 안내 · 시간표 · GPA · 학점 체크</span></span><span class="link-go" aria-hidden="true">›</span></button>
+          <button type="button" class="link-item" data-goto="links" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="link-main"><b>공식 채널</b><span class="sub">학교 공식 · 장학 · 커뮤니티 · 전화번호</span></span><span class="link-go" aria-hidden="true">›</span></button>
+          <button type="button" class="link-item" data-goto="memo" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="link-main"><b>꿀팁</b><span class="sub">선문대 꿀팁 · 대학생 공통 꿀팁 · 내 메모</span></span><span class="link-go" aria-hidden="true">›</span></button>
+          <button type="button" class="link-item" id="moreSettings" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="link-main"><b>설정</b><span class="sub">데이터 내보내기 · 가져오기 · 초기화</span></span><span class="link-go" aria-hidden="true">›</span></button>
+        </div>
+      </div>
+    </section>
+
     <p class="foot">2026.12.29 정리 기준 · 변동되는 일정·요금은 공식 공지를 확인해줘.</p>
   </main>
+
+  <nav class="bottombar" id="tabbar" role="tablist" aria-label="주요 메뉴">
+    <button type="button" class="tab" role="tab" id="tab-home" data-tab="home" aria-selected="true" aria-controls="panel-home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h12V10"/></svg><span>홈</span></button>
+    <button type="button" class="tab" role="tab" id="tab-sched" data-tab="sched" aria-selected="false" aria-controls="panel-sched" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>일정</span></button>
+    <button type="button" class="tab" role="tab" id="tab-campus" data-tab="campus" aria-selected="false" aria-controls="panel-campus" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M7.5 20l1.5-3M16.5 20 15 17"/><circle cx="8" cy="14.2" r=".6" fill="currentColor"/><circle cx="16" cy="14.2" r=".6" fill="currentColor"/></svg><span>셔틀버스</span></button>
+    <button type="button" class="tab" role="tab" id="tab-memo" data-tab="memo" aria-selected="false" aria-controls="panel-memo" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1.1 2.1h-4.8c-.1-.9-.4-1.6-1.1-2.1A6 6 0 0 1 12 3z"/></svg><span>꿀팁</span></button>
+    <button type="button" class="tab" role="tab" id="tab-more" data-tab="more" aria-selected="false" aria-controls="panel-more" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span>더보기</span></button>
+  </nav>
 </div>
 
 <dialog id="settingsDialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -776,7 +909,7 @@
 'use strict';
 var KEY = 'sunmooncampus-v1';
 var CATS = ['에타', '인스타', '홈페이지', '유튜브', '기타'];
-var TABS = ['sched', 'campus', 'major', 'links', 'memo'];
+var TABS = ['home', 'sched', 'campus', 'major', 'links', 'memo', 'more'];
 var WK = ['일', '월', '화', '수', '목', '금', '토'];
 var CHECK_SVG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
@@ -886,7 +1019,7 @@ function nextSched() {
 function renderNext() {
   var it = nextSched();
   var cnt = $('nextCount'), at = $('nextAt');
-  if (!it) { cnt.textContent = '–'; at.textContent = '남은 일정이 없어 (모두 완료했거나 지났어)'; renderHeadMeta(null); return; }
+  if (!it) { cnt.textContent = '–'; at.textContent = '남은 일정이 없어 (모두 완료했거나 지났어)'; renderHeadMeta(null); renderHome(); return; }
   var st = schedStatus(it);
   var now = Date.now();
   var short = (it.type === 'deadline' || Date.parse(it.start) > now) ? st.text : '진행 중';
@@ -894,6 +1027,7 @@ function renderNext() {
   cnt.textContent = short;
   at.textContent = it.title + ' · ' + it.when;
   renderHeadMeta(short);
+  renderHome();
 }
 function renderHeadMeta(nextText) {
   var d = kstShifted();
@@ -1074,11 +1208,43 @@ $('memoFilters').querySelectorAll('[data-cat]').forEach(function (btn) {
   btn.addEventListener('click', function () { memoCat = btn.dataset.cat; renderNotes(); });
 });
 
+
+/* ---------- 홈 ---------- */
+function renderHome() {
+  var it = nextSched();
+  var cnt = $('homeNextCount'), at = $('homeNextAt');
+  if (cnt && at) {
+    if (!it) { cnt.textContent = '–'; at.textContent = '남은 일정이 없어요'; }
+    else {
+      var st = schedStatus(it);
+      var short = (it.type === 'deadline' || Date.parse(it.start) > Date.now()) ? st.text : '진행 중';
+      if (short.indexOf(' · ') >= 0) short = short.split(' · ')[0];
+      cnt.textContent = short;
+      at.textContent = it.title;
+    }
+  }
+  var box = $('homeSched');
+  if (box) {
+    var now = Date.now();
+    var up = schedItems().filter(function (x) { return now <= Date.parse(x.end); }).slice(0, 4);
+    box.innerHTML = up.length ? up.map(function (x) {
+      var d = x.start.slice(5, 10).replace('-', '/');
+      return '<div class="home-sched-row"><span class="hs-date">' + esc(d) + ' (' + wkOf(x.start.slice(0, 10)) + ')</span><span class="hs-title">' + esc(x.title) + '</span></div>';
+    }).join('') : '<p class="hint">남은 일정이 없어요.</p>';
+  }
+}
+document.querySelectorAll('[data-goto]').forEach(function (b) {
+  b.addEventListener('click', function () { showTab(b.dataset.goto, true); });
+});
+var moreSettingsBtn = $('moreSettings');
+if (moreSettingsBtn) moreSettingsBtn.addEventListener('click', function () { $('settingsBtn').click(); });
+
 /* ---------- 탭 ---------- */
 function showTab(name, fromUser) {
-  if (TABS.indexOf(name) < 0) name = 'sched';
+  if (TABS.indexOf(name) < 0) name = 'home';
+  var active = (name === 'major' || name === 'links') ? 'more' : name;
   document.querySelectorAll('.tab').forEach(function (b) {
-    var on = b.dataset.tab === name;
+    var on = b.dataset.tab === active;
     b.setAttribute('aria-selected', on ? 'true' : 'false');
     b.tabIndex = on ? 0 : -1;
   });
@@ -1087,6 +1253,7 @@ function showTab(name, fromUser) {
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
     window.scrollTo(0, 0);
   }
+  if (name === 'home') { renderHome(); }
   if (name === 'sched') { renderSched(); renderChecklist(); renderNext(); }
   if (name === 'memo') renderNotes();
 }
@@ -1264,14 +1431,14 @@ function renderCredit(){
 }
 ['creditGoal','creditDone'].forEach(function(id){$(id).addEventListener('input',function(){
   state.credit={goal:parseFloat($('creditGoal').value)||0,done:parseFloat($('creditDone').value)||0};save();renderCredit();});});
-function renderAll(){renderSched();renderChecklist();renderNext();renderTransit();renderTT();renderCredit();renderNotes();}
+function renderAll(){renderSched();renderChecklist();renderNext();renderTransit();renderTT();renderCredit();renderNotes();renderHome();}
 
 /* ---------- 시작 ---------- */
 gpaRow(); gpaRow(); gpaRow();
 renderAll();
 resetMemoForm();
 var initHash = (location.hash || '').replace('#', '');
-showTab(TABS.indexOf(initHash) >= 0 ? initHash : 'sched', false);
+showTab(TABS.indexOf(initHash) >= 0 ? initHash : 'home', false);
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   navigator.serviceWorker.register('./sw.js').catch(function () {});
 }
